@@ -1,161 +1,78 @@
 {% extends 'base.html' %}
-
 {% block title %}{{ request.user.full_name }}{% endblock %}
-
-{% block css %}
-<style>
-    .login-entry {
-        transition: all 0.2s ease;
-    }
-    .login-entry:hover {
-        background-color: rgba(255, 255, 255, 0.05);
-        transform: translateX(5px);
-    }
-    .location-badge {
-        font-size: 0.7rem;
-        padding: 2px 6px;
-        border-radius: 20px;
-    }
-    .no-logs {
-        text-align: center;
-        padding: 20px;
-        color: #888;
-    }
-    .li-custom {
-        background: black !important;
-    }
-</style>
-{% endblock %}
-
 {% block content %}
-
-<h1 class="display-6 text-center">
-    {{ request.user.full_name }}
-    {% if request.user.is_2fa_enabled %}
-        <i data-bs-placement="top" title="2fa enabled! Your account is safe!" class="bi bi-shield-fill text-success"></i>
-    {% else %}
-        <i data-bs-placement="top" title="2fa is not enabled! Please enable it on two factor manage's page." class="bi bi-shield text-danger"></i>
+<div class="uk-container uk-container-large uk-padding">
+    <h1 class="uk-h2 uk-text-center uk-margin-remove-bottom">
+        {{ request.user.full_name }}
+        {% if request.user.is_2fa_enabled %}
+            <span class="uk-text-success uk-margin-small-left" uk-icon="icon: lock" uk-tooltip="title: 2FA enabled! Your account is safe!"></span>
+        {% else %}
+            <span class="uk-text-danger uk-margin-small-left" uk-icon="icon: unlock" uk-tooltip="title: 2FA is not enabled! Please enable it."></span>
+        {% endif %}
+    </h1>
+    <p class="uk-text-center app-gold uk-margin-small-top">{{ request.user.bio|default:"No bio yet" }}</p>
+    {% if not request.user.is_online %}
+        <p class="uk-text-center uk-text-danger">Last activity date: <span class="uk-text-muted">{{ request.user.last_activity|timesince }}</span> ago</p>
     {% endif %}
-</h1>
 
-<hr>
-<p class="text-center text-primary">{{ request.user.bio|default:"No bio yet" }}</p>
-
-{% if not request.user.is_online %}
-    <p class="text-center text-danger">Last activity date: <span
-        class="text-secondary">{{ request.user.last_activity|timesince }}</span> ago</p>
-{% endif %}
-
-<hr>
-
-<div class="border p-3 mb-4 rounded" style="box-shadow: 0 0 5px #1b9dec;">
-    <ul class="list-group list-group-flush">
-        <li class="list-group-item li-custom">
-            <strong>Name:</strong>
-            <span class="text-primary">{{ request.user.first_name }}</span>
-        </li>
-        <li class="list-group-item li-custom">
-            <strong>Last name:</strong>
-            <span class="text-primary">{{ request.user.last_name }}</span>
-        </li>
-        <li class="list-group-item li-custom">
-            <strong>Email:</strong>
-            <span class="text-primary">{{ request.user.email|default:"" }}</span>
-        </li>
-        <li class="list-group-item li-custom">
-            <strong>Two-factor authentication:</strong>
-            <span class="text-primary">
+    <div class="uk-card uk-card-default uk-margin-top">
+        <div class="uk-card-body">
+            <div class="app-info-row"><span class="app-info-label"><span uk-icon="icon: user"></span> Name:</span><span class="app-info-value">{{ request.user.first_name }}</span></div>
+            <div class="app-info-row"><span class="app-info-label"><span uk-icon="icon: users"></span> Last name:</span><span class="app-info-value">{{ request.user.last_name }}</span></div>
+            <div class="app-info-row"><span class="app-info-label"><span uk-icon="icon: mail"></span> Email:</span><span class="app-info-value">{{ request.user.email|default:"" }}</span></div>
+            <div class="app-info-row">
+                <span class="app-info-label"><span uk-icon="icon: lock"></span> Two-factor authentication:</span>
                 {% if request.user.is_2fa_enabled %}
-                    <i class="bi bi-check-circle text-success"></i> <span class="text-success">Enable</span>
+                    <span class="uk-text-success"><span uk-icon="icon: check"></span> Enable</span>
                 {% else %}
-                    <i class="bi bi-x-circle text-danger"></i> <span class="text-danger">Disabled</span>
+                    <span class="uk-text-danger"><span uk-icon="icon: close"></span> Disabled</span>
                 {% endif %}
-            </span>
-        </li>
-        <li class="list-group-item li-custom">
-            <strong>Account updated:</strong>
-            <span class="text-primary">{{ request.user.updated_at|timesince }} ago</span>
-        </li>
-        <li class="list-group-item li-custom">
-            <strong>Account created:</strong>
-            <span class="text-primary">{{ request.user.created_at|date:"d.m.Y H:i:s" }}</span>
-        </li>
-        <li class="list-group-item li-custom">
-            <strong>Smart Passwords:</strong>
-            <span class="text-primary">
-                <a href="{% url 'smart_passwords:smart_password_list' %}">{{ request.user.smart_passwords.count }}</a>
-            </span>
-        </li>
-    </ul>
-</div>
-
-{% if not request.user.is_2fa_enabled %}
-    <div class="alert alert-warning alert-dismissible fade show" role="alert">
-        <strong>Warning!</strong> 
-        <strong>⚠️ Two-Factor Authentication is disabled</strong>
-        <br>
-        <small>Protect your account by enabling 2FA. 
-            <a href="{% url 'users:two_factor_setup' %}" class="alert-link">Enable now</a>
-        </small>
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-{% endif %}
-
-<div class="border p-3 rounded" style="box-shadow: 0 0 5px #1b9dec">
-    <h4 class="mb-3">
-        <i class="bi bi-clock-history"></i> Recent Logins
-        <span class="badge bg-secondary ms-2">{{ auth_logs|length }}</span>
-    </h4>
-    <hr>
-
-    {% if auth_logs %}
-        <div class="list-group list-group-flush">
-            {% for log in auth_logs %}
-                <div class="list-group-item bg-transparent login-entry">
-                    <div class="d-flex justify-content-between align-items-start">
-                        <div>
-                            <strong>
-                                <i class="bi bi-calendar3"></i> {{ log.timestamp|date:"d.m.Y H:i:s" }}
-                            </strong>
-                        </div>
-                        <div>
-                            <span class="location-badge bg-primary">
-                                <i class="bi bi-geo-alt"></i> {{ log.country|default:"Unknown" }}
-                            </span>
-                        </div>
-                    </div>
-                    <div class="mt-2">
-                        <small class="text-muted">
-                            <i class="bi bi-hdd-network"></i> IP: {{ log.ip }}
-                        </small>
-                        {% if log.city %}
-                            <small class="text-muted ms-2">
-                                <i class="bi bi-building"></i> {{ log.city }}
-                            </small>
-                        {% endif %}
-                    </div>
-                    <div class="mt-1">
-                        {% if log.is_mobile %}
-                            <span class="badge bg-info"><i class="bi bi-phone"></i> Mobile</span>
-                        {% endif %}
-                        {% if log.is_proxy %}
-                            <span class="badge bg-warning"><i class="bi bi-shield-shaded"></i> Proxy/VPN</span>
-                        {% endif %}
-                        <small class="text-muted ms-2">
-                            <i class="bi bi-browser-chrome"></i> {{ log.user_agent|truncatechars:50 }}
-                        </small>
-                    </div>
-                </div>
-            {% endfor %}
+            </div>
+            <div class="app-info-row"><span class="app-info-label"><span uk-icon="icon: refresh"></span> Account updated:</span><span class="app-info-value">{{ request.user.updated_at|timesince }} ago</span></div>
+            <div class="app-info-row"><span class="app-info-label"><span uk-icon="icon: calendar"></span> Account created:</span><span class="app-info-value">{{ request.user.created_at|date:"d.m.Y H:i:s" }}</span></div>
+            <div class="app-info-row"><span class="app-info-label"><span uk-icon="icon: lock"></span> Smart Passwords:</span><span class="app-info-value"><a href="{% url 'smart_passwords:smart_password_list' %}">{{ request.user.smart_passwords.count }}</a></span></div>
         </div>
-    {% else %}
-        <div class="no-logs">
-            <i class="bi bi-inbox" style="font-size: 48px;"></i>
-            <p class="mt-2">No login records yet</p>
+    </div>
+
+    {% if not request.user.is_2fa_enabled %}
+        <div class="uk-alert uk-alert-warning uk-margin-top" uk-alert>
+            <span uk-icon="icon: warning"></span> <strong>Two-Factor Authentication is disabled</strong>
+            <p class="uk-margin-small-top uk-margin-remove-bottom"><small>Protect your account by enabling 2FA. <a href="{% url 'users:two_factor_setup' %}">Enable now</a></small></p>
         </div>
     {% endif %}
+
+    <div class="uk-card uk-card-default uk-margin-top">
+        <div class="uk-card-header">
+            <h2 class="uk-card-title uk-margin-remove-bottom"><span class="uk-margin-small-right" uk-icon="icon: history"></span> Recent Logins <span class="uk-badge uk-margin-small-left">{{ auth_logs|length }}</span></h2>
+        </div>
+        <div class="uk-card-body">
+            {% if auth_logs %}
+                <ul class="uk-list uk-list-divider">
+                    {% for log in auth_logs %}
+                        <li class="app-login-entry">
+                            <div class="uk-flex uk-flex-between uk-flex-middle">
+                                <strong><span uk-icon="icon: calendar"></span> {{ log.timestamp|date:"d.m.Y H:i:s" }}</strong>
+                                <span class="uk-label uk-label-warning"><span uk-icon="icon: location"></span> {{ log.country|default:"Unknown" }}</span>
+                            </div>
+                            <div class="uk-margin-small-top">
+                                <small class="uk-text-muted"><span uk-icon="icon: desktop"></span> IP: {{ log.ip }}</small>
+                                {% if log.city %}<small class="uk-text-muted uk-margin-left"><span uk-icon="icon: location"></span> {{ log.city }}</small>{% endif %}
+                            </div>
+                            <div class="uk-margin-small-top">
+                                {% if log.is_mobile %}<span class="uk-label"><span uk-icon="icon: phone"></span> Mobile</span>{% endif %}
+                                {% if log.is_proxy %}<span class="uk-label uk-label-warning"><span uk-icon="icon: warning"></span> Proxy/VPN</span>{% endif %}
+                                <small class="uk-text-muted uk-margin-left"><span uk-icon="icon: desktop"></span> {{ log.user_agent|truncatechars:50 }}</small>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div class="uk-text-center app-empty">
+                    <span uk-icon="icon: clock; ratio: 2"></span>
+                    <p class="uk-margin-small-top uk-margin-remove-bottom uk-text-muted">No login records yet</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
 </div>
-
-<hr>
-
 {% endblock %}

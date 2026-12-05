@@ -1,135 +1,133 @@
 {% extends 'base.html' %}
-{% load static %}
-
 {% block title %}Profile Settings{% endblock %}
-
 {% block content %}
-
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h1 class="h3 mb-0">
-        <i class="bi bi-gear me-2"></i> Profile Settings:
-    </h1>
-
-    <div class="btn-group btn-group-sm">
-        <a href="{% url 'users:user_detail' %}" class="btn btn-outline-secondary d-lg-none">
-            <i class="bi bi-arrow-left"></i> {{ request.user.full_name }}
+<div class="uk-container uk-container-large uk-padding">
+    <div class="app-list-head uk-margin-bottom">
+        <div class="app-list-head-left">
+            <span class="app-stat-icon" uk-icon="icon: user"></span>
+            <div>
+                <h1 class="uk-h3 uk-margin-remove-bottom">Profile Settings</h1>
+                <div class="uk-text-muted">Edit your profile information</div>
+            </div>
+        </div>
+        <a class="uk-button uk-button-default" href="{% url 'users:user_detail' %}">
+            <span class="uk-margin-small-right" uk-icon="icon: arrow-left"></span> Profile
         </a>
     </div>
-</div>
-<hr>
 
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    {% if form.errors %}
-        <div class="alert alert-danger">
-            <ul>
-                {% for field, errors in form.errors.items %}
-                    {% for error in errors %}
-                        <li>{{ field|capfirst }}: {{ error }}</li>
-                    {% endfor %}
+    <div class="uk-card uk-card-default app-form-card">
+        <div class="uk-card-body">
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        <div class="uk-form-controls">
+                            {% if field.name == 'gender' %}
+                                <select class="uk-select" name="{{ field.html_name }}" id="{{ field.id_for_label }}">
+                                    {% for value, label in field.field.choices %}
+                                        <option value="{{ value }}" {% if field.value|stringformat:'s' == value|stringformat:'s' %}selected{% endif %}>{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            {% else %}
+                                <input class="uk-input {% if field.errors %}uk-form-danger{% endif %}"
+                                       type="{{ field.field.widget.input_type }}"
+                                       name="{{ field.html_name }}"
+                                       id="{{ field.id_for_label }}"
+                                       value="{{ field.value|default_if_none:'' }}"
+                                       {% if field.field.required %}required{% endif %}>
+                            {% endif %}
+                            {% if field.help_text %}
+                                <div class="uk-form-help">{{ field.help_text }}</div>
+                            {% endif %}
+                            {% for error in field.errors %}
+                                <div class="uk-form-danger app-auth-errors">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
                 {% endfor %}
-            </ul>
+                <div class="app-form-actions">
+                    <button class="uk-button uk-button-primary" type="submit">
+                        <span class="uk-margin-small-right" uk-icon="icon: check"></span> Save
+                    </button>
+                </div>
+            </form>
         </div>
-    {% endif %}
-    <button type="submit" class="btn btn-success">Save</button>
-</form>
-
-<hr>
-
-<form method="post" action="{% url 'users:user_delete' %}" id="deleteForm" style="display: none;">
-    {% csrf_token %}
-</form>
-
-<div class="card border-danger mt-4" style="box-shadow: 0 0 5px #0d6efd; background: black;">
-    <div class="card-body">
-        <h3 class="text-danger h5 fw-bold mb-3">
-            <i class="bi bi-trash-fill"></i> DELETE ACCOUNT
-        </h3>
-        <p class="text-muted small mb-3">
-            Once you delete your account, there is no going back. All your data will be permanently removed.
-        </p>
-        
-        <div class="mb-3">
-            <label for="delete_confirmation" class="form-label fw-bold">
-                Type <span class="text-danger">"DELETE ANYWAY"</span> to confirm
-            </label>
-            <input type="text" class="form-control" id="delete_confirmation" placeholder="DELETE ANYWAY">
-        </div>
-        
-        <button type="button" class="btn btn-danger w-100" id="deleteAccountBtn" disabled>
-            <i class="bi bi-trash"></i> DELETE MY ACCOUNT
-        </button>
     </div>
-</div>
 
-<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content" style="box-shadow: 0 0 5px #0d6efd; background: black;">
-            <div class="modal-header bg-danger text-white">
-                <h5 class="modal-title" id="deleteModalLabel">
-                    <i class="bi bi-exclamation-triangle-fill"></i> Delete Account
-                </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+    <form method="post" action="{% url 'users:user_delete' %}" id="deleteForm" style="display: none;">
+        {% csrf_token %}
+    </form>
+
+    <div class="uk-card uk-card-default uk-margin-top">
+        <div class="uk-card-header">
+            <h3 class="uk-h4 uk-text-danger uk-margin-remove-bottom"><span class="uk-margin-small-right" uk-icon="icon: trash"></span> DELETE ACCOUNT</h3>
+        </div>
+        <div class="uk-card-body">
+            <p class="uk-text-muted">Once you delete your account, there is no going back. All your data will be permanently removed.</p>
+            <div class="uk-margin">
+                <label class="uk-form-label" for="delete_confirmation">Type <span class="uk-text-danger">"DELETE ANYWAY"</span> to confirm</label>
+                <input class="uk-input uk-margin-small-top" type="text" id="delete_confirmation" placeholder="DELETE ANYWAY">
             </div>
-            <div class="modal-body">
-                <div class="text-center mb-3">
-                    <i class="bi bi-person-x display-1 text-danger"></i>
-                </div>
-                <h5 class="text-center mb-3">Are you absolutely sure?</h5>
-                <p class="text-muted text-center mb-3">
-                    This action <strong>cannot be undone</strong>. This will permanently delete your account
-                    and remove all your data from our servers.
-                </p>
-                <div class="alert alert-warning">
-                    <i class="bi bi-info-circle"></i> Please type <strong class="text-danger">"DELETE ANYWAY"</strong> to confirm.
-                </div>
-                <input type="text" class="form-control" id="modal_delete_confirmation" placeholder="DELETE ANYWAY">
+            <button type="button" class="uk-button uk-button-danger uk-width-1-1" id="deleteAccountBtn" disabled>
+                <span uk-icon="icon: trash"></span> DELETE MY ACCOUNT
+            </button>
+        </div>
+    </div>
+
+    <div id="deleteModal" uk-modal>
+        <div class="uk-modal-dialog">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <div class="uk-modal-header">
+                <h2 class="uk-modal-title uk-text-danger"><span class="uk-margin-small-right" uk-icon="icon: warning"></span> Delete Account</h2>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                    <i class="bi bi-x-lg"></i> Cancel
-                </button>
-                <button type="button" class="btn btn-danger" id="confirmDeleteBtn" disabled>
-                    <i class="bi bi-trash"></i> Yes, Delete My Account
+            <div class="uk-modal-body">
+                <div class="uk-text-center uk-margin-bottom">
+                    <span class="uk-text-danger" uk-icon="icon: user; ratio: 3"></span>
+                </div>
+                <h5 class="uk-h5 uk-text-center uk-margin-remove-bottom">Are you absolutely sure?</h5>
+                <p class="uk-text-muted uk-text-center uk-margin-small-top">This action <strong>cannot be undone</strong>. This will permanently delete your account and remove all your data from our servers.</p>
+                <div class="uk-alert uk-alert-warning uk-margin-top" uk-alert>
+                    <span uk-icon="icon: info"></span> Please type <strong class="uk-text-danger">"DELETE ANYWAY"</strong> to confirm.
+                </div>
+                <input class="uk-input" type="text" id="modal_delete_confirmation" placeholder="DELETE ANYWAY">
+            </div>
+            <div class="uk-modal-footer uk-text-right">
+                <button class="uk-button uk-button-default uk-modal-close" type="button">Cancel</button>
+                <button class="uk-button uk-button-danger" type="button" id="confirmDeleteBtn" disabled>
+                    <span uk-icon="icon: trash"></span> Yes, Delete My Account
                 </button>
             </div>
         </div>
     </div>
 </div>
-
 {% endblock %}
-
 {% block js %}
 <script>
-    $(document).ready(function () {
-        $('#id_email, #id_first_name, #id_last_name, #id_bio').addClass('form-control');
-        $("#id_gender").removeClass('form-control').addClass('form-select');
-        
-        const deleteInput = $("#delete_confirmation");
-        const deleteBtn = $("#deleteAccountBtn");
-        
-        deleteInput.on("input", function() {
-            deleteBtn.prop("disabled", $(this).val() !== "DELETE ANYWAY");
+    document.addEventListener('DOMContentLoaded', function () {
+        var deleteInput = document.getElementById('delete_confirmation');
+        var deleteBtn = document.getElementById('deleteAccountBtn');
+        var modalDeleteInput = document.getElementById('modal_delete_confirmation');
+        var confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+        deleteInput.addEventListener('input', function () {
+            deleteBtn.disabled = deleteInput.value !== 'DELETE ANYWAY';
         });
-        
-        deleteBtn.on("click", function() {
-            if (!deleteBtn.prop("disabled")) {
-                const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
-                modal.show();
-                $("#modal_delete_confirmation").val("").trigger("input");
+
+        deleteBtn.addEventListener('click', function () {
+            if (!deleteBtn.disabled) {
+                modalDeleteInput.value = '';
+                confirmDeleteBtn.disabled = true;
+                UIkit.modal('#deleteModal').show();
             }
         });
-        
-        const modalDeleteInput = $("#modal_delete_confirmation");
-        const confirmDeleteBtn = $("#confirmDeleteBtn");
-        
-        modalDeleteInput.on("input", function() {
-            confirmDeleteBtn.prop("disabled", $(this).val() !== "DELETE ANYWAY");
+
+        modalDeleteInput.addEventListener('input', function () {
+            confirmDeleteBtn.disabled = modalDeleteInput.value !== 'DELETE ANYWAY';
         });
-        
-        confirmDeleteBtn.on("click", function() {
-            if (!confirmDeleteBtn.prop("disabled")) {
+
+        confirmDeleteBtn.addEventListener('click', function () {
+            if (!confirmDeleteBtn.disabled) {
                 document.getElementById('deleteForm').submit();
             }
         });

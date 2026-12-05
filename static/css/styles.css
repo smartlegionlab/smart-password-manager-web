@@ -877,3 +877,8 @@ code {
 .uk-accordion-title::before { filter: brightness(0) invert(1) opacity(0.6); }
 .uk-accordion-title:hover::before { filter: brightness(0) saturate(100%) invert(76%) sepia(47%) saturate(615%) hue-rotate(2deg); }
 .uk-accordion-content { color: var(--text); }
+
+/* 47. Profile extras */
+.app-login-entry { transition: background 0.15s ease; padding: 6px; border-radius: 8px; }
+.app-login-entry:hover { background: var(--surface-2); }
+
