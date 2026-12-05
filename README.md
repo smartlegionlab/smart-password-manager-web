@@ -188,9 +188,6 @@ python manage.py migrate
 
 # Create superuser
 python manage.py createsuperuser
-
-# Collect static files
-python manage.py collectstatic
 ```
 
 #### 6. Run Development Server
