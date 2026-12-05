@@ -4,7 +4,7 @@
     {% include "admin_panel/users/_user_sidebar.html" with active_page='logs' %}
 {% endblock %}
 {% block content %}
-<div class="uk-container uk-container-large uk-padding">
+<div id="authLogsPage" class="uk-container uk-container-large uk-padding">
     <div class="app-list-head uk-margin-bottom">
         <div class="app-list-head-left">
             <span class="app-stat-icon" uk-icon="icon: clock"></span>
@@ -14,7 +14,7 @@
             </div>
         </div>
         {% if has_logs %}
-            <a class="uk-button uk-button-danger" href="{% url 'admin_panel:admin_user_auth_log_all_delete' user.id %}" onclick="return confirm('Are you sure? All entries will be deleted permanently. Entries will be deleted: {{ log_count }}')"><span uk-icon="icon: trash"></span> Delete all <sup>{{ log_count }}</sup></a>
+            <a class="uk-button uk-button-danger" data-action="delete-all" data-loading data-loading-message="Deleting all logs..." data-confirm="Are you sure? All entries will be deleted permanently. Entries will be deleted: {{ log_count }}" href="{% url 'admin_panel:admin_user_auth_log_all_delete' user.id %}"><span uk-icon="icon: trash"></span> Delete all <sup>{{ log_count }}</sup></a>
         {% endif %}
     </div>
     {% if has_logs %}
@@ -32,8 +32,8 @@
                             <td>{{ log.timestamp|date:"d.m.Y H:i:s" }}</td>
                             <td class="uk-text-right">
                                 <div class="uk-flex uk-flex-right uk-grid-small uk-child-width-auto" uk-grid>
-                                    <div><a class="uk-button uk-button-small" uk-icon="icon: eye" uk-tooltip="title: Detail" href="{% url 'admin_panel:admin_user_auth_log_detail' log.id %}"></a></div>
-                                    <div><a class="uk-button uk-button-small uk-button-danger" uk-icon="icon: trash" uk-tooltip="title: Delete" onclick="return confirm('Are you sure you want to delete?');" href="{% url 'admin_panel:admin_user_auth_log_delete' log.id %}"></a></div>
+                                    <div><a class="uk-button uk-button-small" data-action="detail" data-loading data-loading-message="Loading log details..." uk-icon="icon: eye" uk-tooltip="title: Detail" href="{% url 'admin_panel:admin_user_auth_log_detail' log.id %}"></a></div>
+                                    <div><a class="uk-button uk-button-small uk-button-danger" data-action="delete" data-loading data-loading-message="Deleting log..." data-confirm="Are you sure you want to delete?" uk-icon="icon: trash" uk-tooltip="title: Delete" href="{% url 'admin_panel:admin_user_auth_log_delete' log.id %}"></a></div>
                                 </div>
                             </td>
                         </tr>
@@ -67,4 +67,102 @@
         <div class="uk-alert uk-alert-primary" uk-alert><span uk-icon="icon: info"></span> Logs not found...</div>
     {% endif %}
 </div>
+<div id="authLogDetailModal" uk-modal="bg-close: true; stack: true">
+    <div class="uk-modal-dialog" id="authLogDetailContent"></div>
+</div>
+{% endblock %}
+{% block js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var authLogsBusy = false;
+
+        function notifyFromDocument(doc) {
+            var container = doc.getElementById('django-messages');
+            if (!container) {
+                return;
+            }
+            container.querySelectorAll('[data-status]').forEach(function (el) {
+                UIkit.notification({ message: el.textContent.trim(), status: el.getAttribute('data-status'), pos: 'bottom-right', timeout: 4500 });
+            });
+        }
+
+        function renderDetail(html, url) {
+            var container = document.getElementById('authLogDetailContent');
+            if (!container) {
+                authLogsBusy = false;
+                hideLoadingModal();
+                window.location.href = url;
+                return;
+            }
+            var temp = document.createElement('div');
+            temp.innerHTML = html;
+            var partial = temp.querySelector('#authLogDetailPartial');
+            if (!partial) {
+                authLogsBusy = false;
+                hideLoadingModal();
+                window.location.href = url;
+                return;
+            }
+            container.innerHTML = partial.innerHTML;
+            authLogsBusy = false;
+            hideLoadingModal();
+            UIkit.update('#authLogDetailModal');
+            UIkit.modal('#authLogDetailModal').show();
+        }
+
+        function refreshList(html) {
+            var parser = new DOMParser();
+            var doc = parser.parseFromString(html, 'text/html');
+            var current = document.getElementById('authLogsPage');
+            var replacement = doc.getElementById('authLogsPage');
+            authLogsBusy = false;
+            hideLoadingModal();
+            if (current && replacement) {
+                current.outerHTML = replacement.outerHTML;
+                UIkit.update('#authLogsPage');
+                notifyFromDocument(doc);
+            } else {
+                window.location.reload();
+            }
+        }
+
+        document.addEventListener('click', function (event) {
+            var link = event.target.closest('[data-loading]');
+            if (!link || authLogsBusy) {
+                return;
+            }
+            var confirmMessage = link.getAttribute('data-confirm');
+            if (confirmMessage && !window.confirm(confirmMessage)) {
+                return;
+            }
+            var action = (link.getAttribute('data-action') || 'update').trim();
+            var url = link.getAttribute('href');
+            event.preventDefault();
+            authLogsBusy = true;
+            showLoadingModal(link.getAttribute('data-loading-message'), 'Please wait a moment');
+
+            fetch(url, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(function (response) {
+                if (!response.ok) {
+                    throw new Error('Request failed');
+                }
+                return response.text();
+            })
+            .then(function (html) {
+                if (action === 'detail') {
+                    renderDetail(html, url);
+                } else {
+                    refreshList(html);
+                }
+            })
+            .catch(function () {
+                authLogsBusy = false;
+                hideLoadingModal();
+                window.location.reload();
+            });
+        });
+    });
+</script>
 {% endblock %}

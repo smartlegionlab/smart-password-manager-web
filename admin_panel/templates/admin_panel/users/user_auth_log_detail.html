@@ -4,7 +4,7 @@
     {% include "admin_panel/users/_user_sidebar.html" with active_page='logs' user=log.user %}
 {% endblock %}
 {% block content %}
-<div class="uk-container uk-container-large uk-padding">
+<div id="authLogDetailPage" class="uk-container uk-container-large uk-padding">
     <div class="app-list-head uk-margin-bottom">
         <div class="app-list-head-left">
             <span class="app-stat-icon" uk-icon="icon: clock"></span>
@@ -40,7 +40,7 @@
                 <div class="uk-card-body">
                     <div class="app-info-row">
                         <span class="app-info-label">IP Address:</span>
-                        <span class="app-info-value uk-flex uk-flex-middle uk-flex-right"><code class="app-code uk-margin-small-right">{{ log.ip }}</code><button class="uk-button uk-button-small copy-ip" uk-icon="icon: copy" uk-tooltip="title: Copy to clipboard"></button></span>
+                        <span class="app-info-value uk-flex uk-flex-middle uk-flex-right"><code class="app-code uk-margin-small-right">{{ log.ip }}</code><button class="uk-button uk-button-small copy-ip" data-copy="{{ log.ip }}" uk-icon="icon: copy" uk-tooltip="title: Copy to clipboard"></button></span>
                     </div>
                     <div class="app-info-row"><span class="app-info-label">Location:</span><span class="app-info-value">{% if log.city and log.country %}{{ log.city }}, {{ log.region_name|default:log.region }}, {{ log.country }}{% else %}<span class="uk-text-muted">Not available</span>{% endif %}</span></div>
                     <div class="app-info-row"><span class="app-info-label">Coordinates:</span><span class="app-info-value">{% if log.latitude and log.longitude %}<a class="uk-link-text" href="https://www.google.com/maps/search/?api=1&query={{ log.latitude }},{{ log.longitude }}" target="_blank" rel="noopener noreferrer">{{ log.latitude|floatformat:4 }}, {{ log.longitude|floatformat:4 }} <span uk-icon="icon: link"></span></a>{% else %}<span class="uk-text-muted">Not available</span>{% endif %}</span></div>
@@ -100,29 +100,73 @@
 </style>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+        initDetailPage();
+        var getIp = document.getElementById('get-ip-info');
+        if (getIp) {
+            getIp.addEventListener('click', function (event) {
+                event.preventDefault();
+                getIp.classList.add('uk-disabled');
+                showLoadingModal('Fetching IP information...', 'Please wait a moment');
+                fetch(getIp.getAttribute('href'))
+                    .then(function (response) {
+                        if (!response.ok) {
+                            throw new Error('Request failed');
+                        }
+                        return response.text();
+                    })
+                    .then(function (html) {
+                        var parser = new DOMParser();
+                        var doc = parser.parseFromString(html, 'text/html');
+                        var container = document.getElementById('authLogDetailPage');
+                        var replacement = doc.getElementById('authLogDetailPage');
+                        if (!container || !replacement) {
+                            hideLoadingModal();
+                            window.location.reload();
+                            return;
+                        }
+                        hideLoadingModal();
+                        notifyFromDocument(doc);
+                        container.outerHTML = replacement.outerHTML;
+                        UIkit.update();
+                        initDetailPage();
+                    })
+                    .catch(function () {
+                        hideLoadingModal();
+                        window.location.reload();
+                    });
+            });
+        }
+    });
+
+    function notifyFromDocument(doc) {
+        var box = doc.getElementById('django-messages');
+        if (!box) {
+            return;
+        }
+        box.querySelectorAll('[data-status]').forEach(function (el) {
+            UIkit.notification({ message: el.textContent.trim(), status: el.getAttribute('data-status'), pos: 'bottom-right', timeout: 4500 });
+        });
+    }
+
+    function initDetailPage() {
         document.querySelectorAll('.copy-ip').forEach(function (btn) {
             btn.addEventListener('click', function () {
-                navigator.clipboard.writeText('{{ log.ip }}').then(function () {
+                navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(function () {
                     UIkit.notification({ message: 'IP copied', status: 'success', pos: 'bottom-right', timeout: 2000 });
                 });
             });
         });
-        var getIp = document.getElementById('get-ip-info');
-        if (getIp) {
-            getIp.addEventListener('click', function () { getIp.classList.add('uk-disabled'); });
-        }
         var pre = document.getElementById('rawDataPre');
         if (pre) {
-            var jsonText = pre.textContent;
-            jsonText = jsonText
+            var highlight = pre.textContent
                 .replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?)/g, function (match) {
                     return '<span class="' + (/:$/.test(match) ? 'key' : 'string') + '">' + match + '</span>';
                 })
                 .replace(/\b(true|false)\b/g, '<span class="boolean">$1</span>')
                 .replace(/\b(null)\b/g, '<span class="null">$1</span>')
                 .replace(/\b(\d+)\b/g, '<span class="number">$1</span>');
-            pre.innerHTML = jsonText;
+            pre.innerHTML = highlight;
         }
-    });
+    }
 </script>
 {% endblock %}
