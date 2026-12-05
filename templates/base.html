@@ -1,72 +1,261 @@
-{% load core_filters %}
-<!DOCTYPE html>
 {% load static %}
-<html lang="en" data-bs-theme="dark">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-
-    <title>
-        {% block title %}
-            {% if site_config.name %}
-                {{ site_config.name }}
-            {% else %}
-                Smart Password Manager
-            {% endif %}
-        {% endblock %}
-    </title>
-
-    <link href="{% static 'vendors/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
-    <link href="{% static 'vendors/bootstrap_icons/bootstrap-icons.css' %}" rel="stylesheet">
-    <link href="{% static "css/base.css" %}" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% if site_config.name %}{{ site_config.name }}{% else %}Smart Password Manager{% endif %}{% endblock %}</title>
+    <link href="{% static 'uikit/css/uikit.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/styles.css' %}" rel="stylesheet">
     <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
-
-    {% block css %}
-    {% endblock %}
-
+    {% block css %}{% endblock %}
 </head>
-
-<body style="background: black;">
-
-{% include "nav.html" %}
-
-
-<div class="container wrapper" style="margin: 70px auto 0;">
-
-    {% include "messages.html" %}
-
-    <div class="row">
-
+<body class="app-body">
+<header class="app-header">
+    <div class="uk-container uk-container-xlarge">
+        <nav class="uk-navbar uk-navbar-container uk-navbar-transparent" uk-navbar>
+            <div class="uk-navbar-left">
+                <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle>
+                    <span uk-navbar-toggle-icon></span>
+                </a>
+                <a class="uk-logo app-logo" href="{% url 'users:user_detail' %}">
+                    <svg class="app-logo-mark" viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true">
+                        <path d="M8 1a3 3 0 0 1 3 3v2h1a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 12 15H4a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 4 6h1V4a3 3 0 0 1 3-3m0 1.2A1.8 1.8 0 0 0 6.2 4v2h3.6V4A1.8 1.8 0 0 0 8 2.2"/>
+                        <path d="M8 9a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 9Z"/>
+                    </svg>
+                    <span class="app-logo-text"><span>Smart</span> <span class="app-logo-accent">Passwords</span></span>
+                </a>
+            </div>
+            <div class="uk-navbar-right">
+                <ul class="uk-navbar-nav uk-visible@m">
+                    {% if request.user.is_authenticated %}
+                        <li class="{% if request.resolver_match.url_name == 'smart_password_list' %}uk-active{% endif %}">
+                            <a href="{% url 'smart_passwords:smart_password_list' %}"><span class="uk-margin-small-right" uk-icon="icon: lock"></span>Smart Passwords</a>
+                        </li>
+                        {% if request.user.is_superuser %}
+                            <li class="{% if request.resolver_match.url_name == 'admin_panel' %}uk-active{% endif %}">
+                                <a href="{% url 'admin_panel:admin_panel' %}"><span class="uk-margin-small-right" uk-icon="icon: settings"></span>Admin Panel</a>
+                            </li>
+                        {% endif %}
+                    {% endif %}
+                </ul>
+                {% if request.user.is_authenticated %}
+                    <div class="uk-navbar-item uk-visible@m">
+                        <button class="uk-button uk-button-default app-user-btn" type="button">
+                            <span class="app-avatar">{% if request.user.full_name %}{{ request.user.full_name|first|upper }}{% else %}{{ request.user.email|first|upper }}{% endif %}</span>
+                            <span>{{ request.user.full_name|default:request.user.email }}</span>
+                            <span uk-icon="icon: triangle-down"></span>
+                        </button>
+                        <div uk-dropdown="mode: click; pos: bottom-right">
+                            <ul class="uk-nav uk-dropdown-nav">
+                                <li><a href="{% url 'users:user_detail' %}"><span class="uk-margin-small-right" uk-icon="icon: user"></span>Profile</a></li>
+                                <li class="uk-nav-divider"></li>
+                                <li><a href="{% url 'smart_passwords:smart_password_list' %}"><span class="uk-margin-small-right" uk-icon="icon: lock"></span>Smart Passwords</a></li>
+                                <li class="uk-nav-divider"></li>
+                                {% if request.user.is_superuser %}
+                                    <li><a href="{% url 'admin_panel:admin_panel' %}"><span class="uk-margin-small-right" uk-icon="icon: settings"></span>Admin Panel</a></li>
+                                    <li><a target="_blank" rel="noopener noreferrer" href="{% url 'admin:index' %}"><span class="uk-margin-small-right" uk-icon="icon: desktop"></span>Admin (Django)</a></li>
+                                    <li class="uk-nav-divider"></li>
+                                {% endif %}
+                                <li><a href="{% url 'users:logout' %}"><span class="uk-margin-small-right" uk-icon="icon: sign-out"></span>Exit</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="uk-navbar-item uk-visible@m">
+                        <a class="uk-button uk-button-primary" href="{% url 'users:login' %}"><span class="uk-margin-small-right" uk-icon="icon: sign-in"></span>Sign in / Sign up</a>
+                    </div>
+                {% endif %}
+            </div>
+        </nav>
+    </div>
+</header>
+{% if messages %}
+    <div id="django-messages" hidden>
+        {% for message in messages %}
+            <div data-status="{% if message.tags == 'error' %}danger{% elif message.tags == 'warning' %}warning{% elif message.tags == 'info' %}primary{% else %}success{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var container = document.getElementById('django-messages');
+            if (!container) return;
+            container.querySelectorAll('[data-status]').forEach(function (el) {
+                UIkit.notification({
+                    message: el.textContent.trim(),
+                    status: el.getAttribute('data-status'),
+                    pos: 'top-right',
+                    timeout: 5000
+                });
+            });
+            container.remove();
+        });
+    </script>
+{% endif %}
+<div class="uk-grid-collapse app-page" uk-grid>
+    {% block sidebar %}
+        {% if request.user.is_authenticated %}
+            <aside class="uk-visible@m uk-width-1-5@xl uk-width-1-4@l uk-width-1-3@m app-sidebar">
+                <nav aria-label="Main navigation">
+                    <ul class="uk-nav uk-nav-default app-side-nav">
+                        <li class="{% if request.resolver_match.url_name == 'user_detail' or request.resolver_match.url_name == 'user_update' %}uk-active{% endif %}">
+                            <a href="{% url 'users:user_detail' %}"><span uk-icon="icon: user"></span><span>Profile</span></a>
+                        </li>
+                        <li class="{% if request.resolver_match.url_name == 'smart_password_list' %}uk-active{% endif %}">
+                            <a href="{% url 'smart_passwords:smart_password_list' %}"><span uk-icon="icon: lock"></span><span>Smart Passwords</span></a>
+                        </li>
+                        {% if request.user.is_superuser %}
+                            <li class="uk-nav-header app-nav-header">Admin panel</li>
+                            <li class="{% if request.resolver_match.url_name == 'admin_panel' %}uk-active{% endif %}">
+                                <a href="{% url 'admin_panel:admin_panel' %}"><span uk-icon="icon: settings"></span><span>Admin Panel</span></a>
+                            </li>
+                            <li>
+                                <a target="_blank" rel="noopener noreferrer" href="{% url 'admin:index' %}"><span uk-icon="icon: desktop"></span><span>Admin (Django)</span></a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            </aside>
+        {% endif %}
+    {% endblock %}
+    <main class="uk-width-expand">
         {% block main %}
-            {% if request.user.is_authenticated %}
-                <div id="blockLeft" class="col-lg-3 {% if not request|should_always_show_sidebar %}d-none d-lg-block{% endif %}">
-                <div class="sticky-top sticky-top-my">
-                    {% block sidebar %}
-                        {% include "users/user_sidebar.html" %}
-                    {% endblock %}
+            {% block content %}{% endblock %}
+        {% endblock %}
+    </main>
+</div>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <div class="app-menu-head">
+            <a class="uk-logo app-logo" href="{% url 'users:user_detail' %}">
+                <svg class="app-logo-mark" viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true">
+                    <path d="M8 1a3 3 0 0 1 3 3v2h1a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 12 15H4a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 4 6h1V4a3 3 0 0 1 3-3m0 1.2A1.8 1.8 0 0 0 6.2 4v2h3.6V4A1.8 1.8 0 0 0 8 2.2"/>
+                    <path d="M8 9a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 9Z"/>
+                </svg>
+                <span class="app-logo-text">Smart <span class="app-logo-accent">Passwords</span></span>
+            </a>
+            <a class="uk-offcanvas-close" href="#" uk-close></a>
+        </div>
+        {% if request.user.is_authenticated %}
+            <div class="app-menu-user">
+                <span class="app-avatar app-avatar-lg">{% if request.user.full_name %}{{ request.user.full_name|first|upper }}{% else %}{{ request.user.email|first|upper }}{% endif %}</span>
+                <div class="app-menu-user-meta">
+                    <div class="app-menu-user-name">{{ request.user.full_name|default:request.user.email }}</div>
+                    <div class="app-menu-user-role">{% if request.user.is_superuser %}Administrator{% else %}User{% endif %}</div>
                 </div>
             </div>
-
-                <div id="blockRight" class="col-lg-9">
-                    {% block content %}
-                    {% endblock %}
-                </div>
-            {% endif %}
-        {% endblock %}
-
+            <ul class="uk-nav uk-nav-default app-side-nav">
+                <li class="{% if request.resolver_match.url_name == 'user_detail' %}uk-active{% endif %}"><a href="{% url 'users:user_detail' %}"><span uk-icon="icon: user"></span><span>Profile</span></a></li>
+                <li class="{% if request.resolver_match.url_name == 'smart_password_list' %}uk-active{% endif %}"><a href="{% url 'smart_passwords:smart_password_list' %}"><span uk-icon="icon: lock"></span><span>Smart Passwords</span></a></li>
+                {% if request.user.is_superuser %}
+                    <li class="uk-nav-divider"></li>
+                    <li class="uk-nav-header app-nav-header">Admin panel</li>
+                    <li class="{% if request.resolver_match.url_name == 'admin_panel' %}uk-active{% endif %}"><a href="{% url 'admin_panel:admin_panel' %}"><span uk-icon="icon: settings"></span><span>Admin Panel</span></a></li>
+                    <li><a target="_blank" rel="noopener noreferrer" href="{% url 'admin:index' %}"><span uk-icon="icon: desktop"></span><span>Admin (Django)</span></a></li>
+                {% endif %}
+                <li class="uk-nav-divider"></li>
+                <li><a href="{% url 'users:logout' %}"><span uk-icon="icon: sign-out"></span><span>Exit</span></a></li>
+            </ul>
+        {% else %}
+            <ul class="uk-nav uk-nav-default app-side-nav">
+                <li><a href="{% url 'users:login' %}"><span uk-icon="icon: sign-in"></span><span>Sign in / Sign up</span></a></li>
+            </ul>
+        {% endif %}
     </div>
-
 </div>
-
-
-{% include "footer.html" %}
-
+<footer class="app-footer">
+    <div class="uk-container uk-container-xlarge">
+        <div class="uk-grid app-footer-grid" uk-grid>
+            <div class="uk-width-1-1@s uk-width-2-5@m">
+                <div class="app-footer-brand">
+                    <span class="app-logo-mark-sm" aria-hidden="true"></span>
+                    <span class="uk-text-bold">{% if site_config.name %}{{ site_config.name }}{% else %}Smart Password Manager{% endif %}</span>
+                </div>
+                <p class="uk-text-muted app-footer-desc">
+                    Decentralized password manager. Passwords are regenerated on demand from your secret phrase, which never leaves your browser.
+                </p>
+            </div>
+            <div class="uk-width-1-2@s uk-width-1-5@m">
+                <h4 class="app-footer-title">Product</h4>
+                <ul class="uk-list app-footer-links">
+                    {% if request.user.is_authenticated %}
+                        <li><a href="{% url 'smart_passwords:smart_password_list' %}"><span uk-icon="icon: lock"></span> Smart Passwords</a></li>
+                    {% endif %}
+                    <li><a href="https://github.com/smartlegionlab/smart-password-manager-web" target="_blank" rel="noopener"><span uk-icon="icon: github"></span> GitHub</a></li>
+                </ul>
+            </div>
+            <div class="uk-width-1-2@s uk-width-1-5@m">
+                <h4 class="app-footer-title">Security</h4>
+                <ul class="uk-list app-footer-links">
+                    <li><a href="https://github.com/smartlegionlab/smart-password-manager-web/blob/master/DISCLAIMER.md" target="_blank" rel="noopener">Disclaimer</a></li>
+                    <li><a href="https://github.com/smartlegionlab/smart-password-manager-web/blob/master/LICENSE" target="_blank" rel="noopener">BSD-3 License</a></li>
+                </ul>
+            </div>
+            <div class="uk-width-1-1@s uk-width-1-5@m">
+                <h4 class="app-footer-title">Smart Legion Lab</h4>
+                <ul class="uk-list app-footer-links">
+                    <li><a href="https://github.com/smartlegionlab" target="_blank" rel="noopener"><span uk-icon="icon: github"></span> GitHub</a></li>
+                    <li><a href="https://smartlegionlab.com/" target="_blank" rel="noopener"><span uk-icon="icon: world"></span> smartlegionlab.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="app-footer-bottom">
+            <span>© {% now "Y" %} Alexander Suvorov. All rights reserved.</span>
+            <span>Smart Legion Lab</span>
+        </div>
+    </div>
+</footer>
+<div id="loadingModal" uk-modal="bg-close: false; esc-close: false">
+    <div class="uk-modal-dialog uk-modal-body app-loading-panel">
+        <div class="uk-text-center">
+            <div class="uk-spinner" uk-spinner="ratio: 2"></div>
+            <h5 class="uk-margin-top uk-margin-remove-bottom" id="loadingMessage">Processing...</h5>
+            <p class="uk-text-muted uk-margin-small-top uk-margin-remove-bottom" id="loadingSubMessage">Please wait, this may take a few seconds</p>
+            <div class="uk-progress uk-margin-top" style="height: 4px;">
+                <div class="uk-progressbar" id="loadingProgress" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+</div>
 <script src="{% static 'vendors/jquery/jquery-3.7.1.min.js' %}"></script>
-<script src="{% static 'vendors/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
-
-{% block js %}
-{% endblock %}
-
+<script src="{% static 'uikit/js/uikit.min.js' %}"></script>
+<script src="{% static 'uikit/js/uikit-icons.min.js' %}"></script>
+<script>
+    function showLoadingModal(message, subMessage) {
+        if (message) {
+            document.getElementById('loadingMessage').textContent = message;
+        }
+        if (subMessage) {
+            document.getElementById('loadingSubMessage').textContent = subMessage;
+        }
+        var progressBar = document.getElementById('loadingProgress');
+        if (progressBar) {
+            progressBar.style.width = '0%';
+        }
+        var modal = UIkit.modal('#loadingModal');
+        modal.show();
+        var progress = 0;
+        var interval = setInterval(function () {
+            progress += 2;
+            if (progress <= 90) {
+                if (progressBar) {
+                    progressBar.style.width = progress + '%';
+                }
+            } else {
+                clearInterval(interval);
+            }
+        }, 50);
+        return modal;
+    }
+    function hideLoadingModal() {
+        var modal = UIkit.modal('#loadingModal');
+        if (modal) {
+            modal.hide();
+        }
+    }
+</script>
+{% block js %}{% endblock %}
 </body>
-
 </html>
