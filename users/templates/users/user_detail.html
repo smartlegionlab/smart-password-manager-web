@@ -10,7 +10,7 @@
             <span class="uk-text-danger uk-margin-small-left" uk-icon="icon: unlock" uk-tooltip="title: 2FA is not enabled! Please enable it."></span>
         {% endif %}
     </h1>
-    <p class="uk-text-center app-gold uk-margin-small-top">{{ request.user.bio|default:"No bio yet" }}</p>
+    <p class="uk-text-center app-primary uk-margin-small-top">{{ request.user.bio|default:"No bio yet" }}</p>
     {% if not request.user.is_online %}
         <p class="uk-text-center uk-text-danger">Last activity date: <span class="uk-text-muted">{{ request.user.last_activity|timesince }}</span> ago</p>
     {% endif %}

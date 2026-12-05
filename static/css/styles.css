@@ -7,9 +7,9 @@
     --border-soft: #21262d;
     --text: #e6edf3;
     --muted: #8b949e;
-    --gold: #0d6efd;
-    --gold-hover: #0b5ed7;
-    --gold-soft: rgba(13, 110, 253, 0.14);
+    --primary: #0d6efd;
+    --primary-hover: #0b5ed7;
+    --primary-soft: rgba(13, 110, 253, 0.14);
     --success: #3fb950;
     --warning: #d29922;
     --danger: #f85149;
@@ -26,7 +26,7 @@ body {
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
 }
-::selection { background: var(--gold-soft); color: var(--text); }
+::selection { background: var(--primary-soft); color: var(--text); }
 /* 3. Typography */
 h1, h2, h3, h4, h5, h6,
 .uk-h1, .uk-h2, .uk-h3, .uk-h4, .uk-h5, .uk-h6,
@@ -39,10 +39,10 @@ h1, h2, h3, h4, h5, h6,
     margin-bottom: 10px;
 }
 /* 4. Links & text colors */
-a, .uk-link { color: var(--gold); }
-a:hover, .uk-link:hover { color: var(--gold-hover); }
+a, .uk-link { color: var(--primary); }
+a:hover, .uk-link:hover { color: var(--primary-hover); }
 .uk-link-text { color: var(--muted); }
-.uk-link-text:hover { color: var(--gold); }
+.uk-link-text:hover { color: var(--primary); }
 .uk-text-muted { color: var(--muted); }
 .uk-text-success { color: var(--success); }
 .uk-text-warning { color: var(--warning); }
@@ -58,9 +58,9 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
 }
 .uk-navbar-container, .uk-navbar-transparent { background: transparent; }
 .uk-navbar-nav > li > a { color: var(--text); }
-.uk-navbar-nav > li > a:hover { color: var(--gold); }
+.uk-navbar-nav > li > a:hover { color: var(--primary); }
 .uk-navbar-toggle { color: var(--text); min-height: 60px; }
-.uk-navbar-toggle:hover { color: var(--gold); }
+.uk-navbar-toggle:hover { color: var(--primary); }
 /* 6. Logo */
 .app-logo {
     display: inline-flex;
@@ -71,7 +71,7 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     line-height: 1;
 }
 .app-logo:hover { color: var(--text); }
-.app-logo-mark { display: block; flex-shrink: 0; color: var(--gold); }
+.app-logo-mark { display: block; flex-shrink: 0; color: var(--primary); }
 .app-logo-text {
     font-size: 1.4rem;
     font-weight: 800;
@@ -79,7 +79,7 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     color: var(--text);
     white-space: nowrap;
 }
-.app-logo-accent { color: var(--gold); }
+.app-logo-accent { color: var(--primary); }
 /* 7. Avatar */
 .app-avatar {
     display: inline-flex;
@@ -89,8 +89,8 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     height: 26px;
     margin-right: 8px;
     border-radius: 50%;
-    background: var(--gold-soft);
-    color: var(--gold);
+    background: var(--primary-soft);
+    color: var(--primary);
     font-size: 0.8rem;
     font-weight: 700;
     flex-shrink: 0;
@@ -100,15 +100,15 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
 /* 8. Buttons */
 .uk-button { border-radius: 10px; transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease; }
 .uk-button-default { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-.uk-button-default:hover { background: var(--surface-2); color: var(--text); border-color: var(--gold); transform: translateY(-1px); }
-.uk-button-primary { background: var(--gold); color: #fff; font-weight: 600; }
-.uk-button-primary:hover { background: var(--gold-hover); color: #fff; transform: translateY(-1px); box-shadow: 0 8px 22px rgba(13, 110, 253, 0.25); }
+.uk-button-default:hover { background: var(--surface-2); color: var(--text); border-color: var(--primary); transform: translateY(-1px); }
+.uk-button-primary { background: var(--primary); color: #fff; font-weight: 600; }
+.uk-button-primary:hover { background: var(--primary-hover); color: #fff; transform: translateY(-1px); box-shadow: 0 8px 22px rgba(13, 110, 253, 0.25); }
 .uk-button-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-.uk-button-secondary:hover { background: var(--surface-2); color: var(--gold); border-color: var(--gold); }
+.uk-button-secondary:hover { background: var(--surface-2); color: var(--primary); border-color: var(--primary); }
 .uk-button-danger { background: var(--danger); color: #fff; }
 .uk-button-danger:hover { background: #f87171; color: #fff; }
-.uk-button-text { color: var(--gold); }
-.uk-button-text:hover { color: var(--gold-hover); }
+.uk-button-text { color: var(--primary); }
+.uk-button-text:hover { color: var(--primary-hover); }
 /* 9. Cards */
 .uk-card, .uk-card-default {
     background: var(--surface);
@@ -121,9 +121,9 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
 .uk-card-default.uk-card-hover:hover,
 .uk-card-default.uk-card-hover:focus {
     background: var(--surface-2);
-    border-color: var(--gold);
+    border-color: var(--primary);
     transform: translateY(-4px);
-    box-shadow: 0 0 0 1px var(--gold), 0 16px 34px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 0 0 1px var(--primary), 0 16px 34px rgba(0, 0, 0, 0.45);
 }
 /* 10. Forms */
 .uk-input, .uk-select, .uk-textarea {
@@ -136,15 +136,15 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
 .uk-input:focus, .uk-select:focus, .uk-textarea:focus {
     background: var(--bg);
     color: var(--text);
-    border-color: var(--gold);
-    box-shadow: 0 0 0 3px var(--gold-soft);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
 }
 .uk-input::placeholder, .uk-textarea::placeholder { color: var(--muted); }
 .uk-form-label { color: var(--text); }
 .uk-form-help { color: var(--muted); }
 .uk-checkbox, .uk-radio { background: var(--bg); border: 1px solid var(--border); }
-.uk-checkbox:checked, .uk-radio:checked { background-color: var(--gold); border-color: var(--gold); }
-.uk-checkbox:focus, .uk-radio:focus { border-color: var(--gold); }
+.uk-checkbox:checked, .uk-radio:checked { background-color: var(--primary); border-color: var(--primary); }
+.uk-checkbox:focus, .uk-radio:focus { border-color: var(--primary); }
 .uk-form-danger, .uk-form-danger:focus { border-color: var(--danger); color: var(--danger); }
 .uk-form-success, .uk-form-success:focus { border-color: var(--success); color: var(--success); }
 /* 11. Tables */
@@ -166,13 +166,13 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     box-shadow: 0 16px 44px rgba(0, 0, 0, 0.5);
 }
 .uk-dropdown-nav > li > a { color: var(--text); }
-.uk-dropdown-nav > li > a:hover { color: var(--gold); }
+.uk-dropdown-nav > li > a:hover { color: var(--primary); }
 .uk-dropdown-nav .uk-nav-divider { border-top: 1px solid var(--border-soft); }
 .uk-offcanvas-bar { background: var(--bg); width: 320px; }
 .uk-offcanvas-close { color: var(--text); }
-.uk-offcanvas-close:hover { color: var(--gold); }
+.uk-offcanvas-close:hover { color: var(--primary); }
 .uk-nav-default > li > a { color: var(--text); }
-.uk-nav-default > li > a:hover { color: var(--gold); }
+.uk-nav-default > li > a:hover { color: var(--primary); }
 .uk-nav-divider { border-top: 1px solid var(--border-soft); }
 /* 13. Alerts */
 .uk-alert {
@@ -188,12 +188,12 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
 .uk-label { background: var(--surface-2); color: var(--text); border: 1px solid var(--border-soft); }
 .uk-label-success { background: rgba(63, 185, 80, 0.14); color: var(--success); }
 .uk-label-warning { background: rgba(210, 153, 34, 0.14); color: var(--warning); }
-.uk-badge { background: var(--gold); color: #fff; }
+.uk-badge { background: var(--primary); color: #fff; }
 /* 15. Layout helpers */
 .app-page { min-height: calc(100vh - 160px); }
 .app-kicker {
     display: inline-block;
-    color: var(--gold);
+    color: var(--primary);
     font-weight: 700;
     font-size: 0.8rem;
     letter-spacing: 0.14em;
@@ -201,7 +201,7 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
 }
 .app-section-title { font-weight: 700; }
 .app-section-lead { max-width: 520px; }
-.app-gold { color: var(--gold); }
+.app-primary { color: var(--primary); }
 /* 16. Landing badge & chips */
 .app-badge {
     display: inline-flex;
@@ -209,8 +209,8 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     gap: 8px;
     padding: 8px 16px;
     border-radius: 999px;
-    background: var(--gold-soft);
-    color: var(--gold);
+    background: var(--primary-soft);
+    color: var(--primary);
     font-weight: 600;
     font-size: 0.85rem;
 }
@@ -218,8 +218,8 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--gold);
-    box-shadow: 0 0 0 4px var(--gold-soft);
+    background: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-soft);
 }
 .app-chips { gap: 8px; margin-top: 4px; }
 .app-chip {
@@ -233,7 +233,7 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     font-weight: 500;
     transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
 }
-.app-chip:hover { border-color: var(--gold); color: var(--gold); background: var(--surface-2); }
+.app-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--surface-2); }
 /* 17. Hero */
 .app-hero { position: relative; overflow: hidden; padding-top: 72px; padding-bottom: 72px; }
 .app-hero-bg {
@@ -300,9 +300,9 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
 .app-mock-bar-line {
     flex: 1;
     border-radius: 4px 4px 0 0;
-    background: var(--gold-soft);
+    background: var(--primary-soft);
 }
-.app-mock-bar-line-last { background: var(--gold); }
+.app-mock-bar-line-last { background: var(--primary); }
 .app-mock-footer {
     display: flex;
     justify-content: space-between;
@@ -322,12 +322,12 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     height: 48px;
     margin-bottom: 16px;
     border-radius: 12px;
-    background: var(--gold-soft);
-    color: var(--gold);
+    background: var(--primary-soft);
+    color: var(--primary);
     transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 .uk-card-default.uk-card-hover:hover .app-feature-icon {
-    background: var(--gold);
+    background: var(--primary);
     color: #fff;
     transform: scale(1.05);
 }
@@ -353,9 +353,9 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
 }
 .app-step:hover {
     background: var(--surface-2);
-    border-color: var(--gold);
+    border-color: var(--primary);
     transform: translateY(-4px);
-    box-shadow: 0 0 0 1px var(--gold), 0 16px 34px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 0 0 1px var(--primary), 0 16px 34px rgba(0, 0, 0, 0.45);
 }
 .app-step-num {
     display: inline-flex;
@@ -365,12 +365,12 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     height: 44px;
     margin-bottom: 16px;
     border-radius: 12px;
-    background: var(--gold-soft);
-    color: var(--gold);
+    background: var(--primary-soft);
+    color: var(--primary);
     font-weight: 800;
     transition: background 0.2s ease, color 0.2s ease;
 }
-.app-step:hover .app-step-num { background: var(--gold); color: #fff; }
+.app-step:hover .app-step-num { background: var(--primary); color: #fff; }
 /* 21. CTA */
 .app-cta-card { background: linear-gradient(160deg, var(--surface-2), var(--surface)); }
 .app-cta-body { max-width: 680px; margin: 0 auto; text-align: center; }
@@ -402,11 +402,11 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     transition: color 0.15s ease, background 0.15s ease;
 }
 .app-side-nav.uk-nav-default > li > a:hover {
-    color: var(--gold);
+    color: var(--primary);
     background: rgba(13, 110, 253, 0.07);
 }
 .app-side-nav.uk-nav-default > li.uk-active > a {
-    color: var(--gold);
+    color: var(--primary);
     background: rgba(13, 110, 253, 0.12);
 }
 .app-side-foot { padding-top: 16px; border-top: 1px solid var(--border-soft); margin-top: 16px; }
@@ -445,7 +445,7 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     width: 18px;
     height: 18px;
     border-radius: 50% 50% 50% 0;
-    background: linear-gradient(135deg, var(--gold), #58a6ff);
+    background: linear-gradient(135deg, var(--primary), #58a6ff);
 }
 .app-footer-contacts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 /* 26. Responsive */
@@ -501,11 +501,11 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
 .app-phero-username { margin-top: 2px; }
 .app-phero-roles { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
 .app-phero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.app-avatar-gold { background: var(--gold); color: #fff; box-shadow: 0 0 0 6px var(--gold-soft); }
+.app-avatar-primary { background: var(--primary); color: #fff; box-shadow: 0 0 0 6px var(--primary-soft); }
 .app-avatar-xl { width: 96px; height: 96px; font-size: 2.1rem; flex-shrink: 0; }
 .app-role { display: inline-flex; align-items: center; gap: 8px; }
 .app-role-admin { background: rgba(248, 81, 73, 0.16); color: var(--danger); }
-.app-role-director { background: var(--gold-soft); color: var(--gold); }
+.app-role-director { background: var(--primary-soft); color: var(--primary); }
 .app-role-florist { background: rgba(63, 185, 80, 0.16); color: var(--success); }
 .app-card-title { text-transform: uppercase; letter-spacing: 0.04em; color: var(--text); }
 .app-info-row {
@@ -561,8 +561,8 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     width: 64px;
     height: 64px;
     border-radius: 16px;
-    background: var(--gold-soft);
-    color: var(--gold);
+    background: var(--primary-soft);
+    color: var(--primary);
     flex-shrink: 0;
 }
 .app-store-cash {
@@ -578,8 +578,8 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     width: 48px;
     height: 48px;
     border-radius: 12px;
-    background: var(--gold-soft);
-    color: var(--gold);
+    background: var(--primary-soft);
+    color: var(--primary);
 }
 .app-tile {
     display: flex;
@@ -600,10 +600,10 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     height: 46px;
     border-radius: 12px;
     margin-bottom: 10px;
-    background: var(--gold-soft);
-    color: var(--gold);
+    background: var(--primary-soft);
+    color: var(--primary);
 }
-.app-tile:hover .app-tile-icon { background: var(--gold); color: #fff; }
+.app-tile:hover .app-tile-icon { background: var(--primary); color: #fff; }
 .app-tile-title { font-weight: 700; color: var(--text); }
 .app-tile-sub { font-size: 0.82rem; color: var(--muted); }
 /* 31. Store dashboard */
@@ -671,7 +671,7 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
 /* 35. Dashboard & Guest pages */
 .app-dash-store { height: 100%; }
 .app-contact-card { height: 100%; }
-.uk-navbar-nav > li.uk-active > a { color: var(--gold); }
+.uk-navbar-nav > li.uk-active > a { color: var(--primary); }
 .app-contact-section { padding-top: 0; padding-bottom: 72px; }
 .app-contact-body { padding: 40px 28px; text-align: center; }
 .app-contact-card .app-visual-icon { margin-bottom: 6px; }
@@ -680,12 +680,12 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     align-items: center;
     gap: 6px;
     margin-top: 14px;
-    color: var(--gold);
+    color: var(--primary);
     font-weight: 600;
     text-decoration: none;
 }
 .app-card-action:hover {
-    color: var(--gold-hover);
+    color: var(--primary-hover);
     text-decoration: none;
 }
 /* 36. Footer multi-column & legal */
@@ -708,7 +708,7 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     color: var(--muted);
     text-decoration: none;
 }
-.app-footer-links a:hover { color: var(--gold); }
+.app-footer-links a:hover { color: var(--primary); }
 .app-footer-bottom {
     display: flex;
     justify-content: space-between;
@@ -739,7 +739,7 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     border-radius: 8px;
     background: var(--bg);
     border: 1px solid var(--border-soft);
-    color: var(--gold);
+    color: var(--primary);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 1rem;
     letter-spacing: 0.08em;
@@ -780,7 +780,7 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
 }
 .uk-notification-message-primary {
     background: rgba(22, 27, 34, 0.92);
-    color: var(--gold);
+    color: var(--primary);
     border-color: rgba(13, 110, 253, 0.4);
 }
 .uk-notification-close {
@@ -796,7 +796,6 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
 @media (max-width: 639px) {
     .uk-notification-top-right {
         top: auto;
-        url: auto;
         bottom: 12px;
         left: 12px;
         right: 12px;
@@ -824,14 +823,14 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     max-width: 380px;
     margin: auto;
 }
-.app-loading-panel .uk-spinner { color: var(--gold); }
+.app-loading-panel .uk-spinner { color: var(--primary); }
 .app-loading-panel .uk-progress { height: 4px; background: var(--border-soft); }
-.app-loading-panel .uk-progressbar { height: 4px; background: var(--gold); }
+.app-loading-panel .uk-progressbar { height: 4px; background: var(--primary); }
 /* 43. Code labels */
 .app-code {
     display: inline-block;
     background: var(--bg);
-    color: var(--gold);
+    color: var(--primary);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.85rem;
     padding: 2px 10px;
@@ -866,7 +865,7 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
 /* 45. Inline code */
 code {
     background: var(--bg);
-    color: var(--gold);
+    color: var(--primary);
     padding: 2px 6px;
     border-radius: 5px;
     font-size: 0.9em;
@@ -875,7 +874,7 @@ code {
 }
 /* 46. Accordion dark theme */
 .uk-accordion-title { color: var(--text); }
-.uk-accordion-title:hover { color: var(--gold); }
+.uk-accordion-title:hover { color: var(--primary); }
 .uk-accordion-title::before { filter: brightness(0) invert(1) opacity(0.6); }
 .uk-accordion-title:hover::before { filter: brightness(0) invert(1) opacity(1); }
 .uk-accordion-content { color: var(--text); }
