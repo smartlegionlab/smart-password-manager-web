@@ -136,7 +136,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-LANGUAGE_CODE = 'ru-ru' if DEBUG else 'en-us'
+LANGUAGE_CODE = 'en-us'
 
 TIME_ZONE = 'Europe/Moscow' if DEBUG else 'UTC'
 USE_I18N = True
