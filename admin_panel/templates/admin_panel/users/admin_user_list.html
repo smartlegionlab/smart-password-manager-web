@@ -1,73 +1,78 @@
 {% extends 'base.html' %}
-{% load static %}
-
 {% block title %}Profiles{% endblock %}
-
 {% block sidebar %}
     {% include "admin_panel/_admin_sidebar.html" with active_page='profiles' %}
 {% endblock %}
-
-
 {% block content %}
-
-    <h2 style="text-align: center" class="display-6">Profiles: <sup>{{ user_count }}</sup></h2>
-    <hr>
-    <div class="btn-group btn-group-sm" role="group">
-        <a data-bs-toggle="tooltip" data-bs-placement="top" title="Create new profile"
-           class="btn btn-sm btn-success mt-2" href="{% url "admin_panel:admin_user_create" %}">+ <i
-                class="bi bi-person-fill"></i></a>
-    </div>
-    <hr>
-    {% if has_users %}
-        <div class="table-responsive">
-        <table id="profilesTable" class="table table-bordered table-striped">
-            <thead>
-            <tr>
-                <th>Full name</th>
-                <th>Email</th>
-                <th>Is active</th>
-                <th>Admin</th>
-                <th>Last Activity</th>
-                <th>Actions</th>
-            </tr>
-            </thead>
-            <tbody>
-            {% for user in page_obj %}
-                <tr>
-                    <td><a href="{% url "admin_panel:admin_user_detail" user.id %}" class="text-decoration-none">{{ user.full_name }}</a></td>
-                    <td>{{ user.email }}</td>
-                    <td>
-                        {% if user.is_active %}
-                            <i class="bi bi-check-circle text-success" title="Active"></i>
-                        {% else %}
-                            <i class="bi bi-x-circle text-danger" title="Inactive"></i>
-                        {% endif %}
-                    </td>
-                    <td>
-                        {% if user.is_superuser %}
-                            <i class="bi bi-check-circle text-success" title="Is Superuser"></i>
-                        {% else %}
-                            <i class="bi bi-x-circle text-danger" title="Not Superuser"></i>
-                        {% endif %}
-                    </td>
-                    <td>{{ user.last_activity|date:"d.m.Y H:i:s" }}</td>
-                    <td>
-                        <div class="btn-group btn-group-sm" role="group">
-                             <a href="{% url "admin_panel:admin_user_detail" user.id %}" class="btn btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Profile"><i class="bi bi-eye-fill"></i></a>
-                            <a href="{% url "admin_panel:admin_user_block" user.id %}" class="btn {% if user.is_active %}bi-lock btn-outline-warning{% else %}bi-unlock btn-success{% endif %}" onclick="return confirm('{% if user.is_active %}Block profile{% else %}Unblock profile{% endif %}');" data-bs-toggle="tooltip" data-bs-placement="top" title="{% if user.is_active %}Block profile{% else %}Unblock profile{% endif %}"></a>
-                            <a href="{% url "admin_panel:admin_user_delete" user.id %}" class="btn btn-outline-danger" onclick="return confirm('Are you sure you want to delete?');" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete profile"><i class="bi bi-trash-fill"></i></a>
-                        </div>
-                    </td>
-                </tr>
-            {% endfor %}
-            </tbody>
-        </table>
-    </div>
-        {% if page_obj.has_other_pages %} {% include "paginator.html" %} {% endif %}
-    {% else %}
-        <div class="alert alert-warning" role="alert">
-            Users not found...
+<div class="uk-container uk-container-large uk-padding">
+    <div class="app-list-head uk-margin-bottom">
+        <div class="app-list-head-left">
+            <span class="app-stat-icon" uk-icon="icon: users"></span>
+            <div>
+                <h1 class="uk-h3 uk-margin-remove-bottom">Profiles <sup>{{ user_count }}</sup></h1>
+                <div class="uk-text-muted">Manage registered users</div>
+            </div>
         </div>
+        <a class="uk-button uk-button-primary" href="{% url 'admin_panel:admin_user_create' %}"><span class="uk-margin-small-right" uk-icon="icon: plus"></span> Create</a>
+    </div>
+    {% if has_users %}
+        <div class="uk-card uk-card-default">
+            <div class="uk-card-body uk-table-responsive uk-padding-remove-top">
+                <table id="profilesTable" class="uk-table uk-table-divider uk-table-middle">
+                    <thead>
+                    <tr>
+                        <th>Full name</th>
+                        <th>Email</th>
+                        <th>Is active</th>
+                        <th>Admin</th>
+                        <th>Last Activity</th>
+                        <th class="uk-text-right">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for user in page_obj %}
+                        <tr>
+                            <td><a class="uk-link-text" href="{% url 'admin_panel:admin_user_detail' user.id %}">{{ user.full_name }}</a></td>
+                            <td>{{ user.email }}</td>
+                            <td>{% if user.is_active %}<span class="uk-text-success" uk-icon="icon: check" uk-tooltip="title: Active"></span>{% else %}<span class="uk-text-danger" uk-icon="icon: close" uk-tooltip="title: Inactive"></span>{% endif %}</td>
+                            <td>{% if user.is_superuser %}<span class="uk-text-success" uk-icon="icon: check" uk-tooltip="title: Is Superuser"></span>{% else %}<span class="uk-text-danger" uk-icon="icon: close" uk-tooltip="title: Not Superuser"></span>{% endif %}</td>
+                            <td>{{ user.last_activity|date:"d.m.Y H:i:s" }}</td>
+                            <td class="uk-text-right">
+                                <div class="uk-flex uk-flex-right uk-grid-small uk-child-width-auto" uk-grid>
+                                    <div><a class="uk-button uk-button-small" uk-icon="icon: eye" uk-tooltip="title: Profile" href="{% url 'admin_panel:admin_user_detail' user.id %}"></a></div>
+                                    <div><a class="uk-button uk-button-small {% if user.is_active %}uk-button-default{% else %}uk-button-primary{% endif %}" uk-icon="icon: {% if user.is_active %}lock{% else %}unlock{% endif %}" uk-tooltip="title: {% if user.is_active %}Block profile{% else %}Unblock profile{% endif %}" onclick="return confirm('{% if user.is_active %}Block profile{% else %}Unblock profile{% endif %}');" href="{% url 'admin_panel:admin_user_block' user.id %}"></a></div>
+                                    <div><a class="uk-button uk-button-small uk-button-danger" uk-icon="icon: trash" uk-tooltip="title: Delete profile" onclick="return confirm('Are you sure you want to delete?');" href="{% url 'admin_panel:admin_user_delete' user.id %}"></a></div>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% if page_obj.has_other_pages %}
+                <div class="uk-card-footer">
+                    <ul class="uk-pagination uk-flex-center" uk-margin>
+                        {% if page_obj.has_previous %}
+                            <li><a href="?page=1"><span uk-icon="icon: chevron-double-left"></span></a></li>
+                            <li><a href="?page={{ page_obj.previous_page_number }}"><span uk-icon="icon: chevron-left"></span></a></li>
+                        {% else %}
+                            <li class="uk-disabled"><span uk-icon="icon: chevron-double-left"></span></li>
+                            <li class="uk-disabled"><span uk-icon="icon: chevron-left"></span></li>
+                        {% endif %}
+                        <li class="uk-active"><span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+                        {% if page_obj.has_next %}
+                            <li><a href="?page={{ page_obj.next_page_number }}"><span uk-icon="icon: chevron-right"></span></a></li>
+                            <li><a href="?page={{ page_obj.paginator.num_pages }}"><span uk-icon="icon: chevron-double-right"></span></a></li>
+                        {% else %}
+                            <li class="uk-disabled"><span uk-icon="icon: chevron-right"></span></li>
+                            <li class="uk-disabled"><span uk-icon="icon: chevron-double-right"></span></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            {% endif %}
+        </div>
+    {% else %}
+        <div class="uk-alert uk-alert-warning" uk-alert><span uk-icon="icon: warning"></span> Users not found...</div>
     {% endif %}
-
+</div>
 {% endblock %}

@@ -1,69 +1,70 @@
 {% extends 'base.html' %}
-{% load static %}
-
 {% block title %}Profile Authentication History{% endblock %}
-
 {% block sidebar %}
     {% include "admin_panel/users/_user_sidebar.html" with active_page='logs' %}
 {% endblock %}
-
-
 {% block content %}
-
-    <h1 class="text-center display-6">Profile Authentication History: <sup>{{ log_count }}</sup></h1>
-    <hr>
-    <div class="btn-group btn-group-sm">
-            <a onclick="return confirm('Are you sure? All entries will be deleted permanently. Entries will be deleted: {{ log_count }}')"
-               href="{% url "admin_panel:admin_user_auth_log_all_delete" user.id %}" type="button"
-               class="btn btn-outline-danger{% if not log_count %} disabled{% endif %}" data-bs-toggle="tooltip"
-               data-bs-placement="top" title="Delete all ({{ log_count }})">
-                <i class="bi bi-trash"></i> Delete all <sup>{{ log_count }}</sup>
-            </a>
-
-    </div>
-    <hr>
-    {% if has_logs %}
-        <div class="table-responsive">
-        <table id="logsTable" class="table table-bordered table-striped">
-            <thead>
-            <tr>
-                <th scope="col">IP</th>
-                <th scope="col">User Agent</th>
-                <th scope="col">Date</th>
-                <th scope="col">Actions</th>
-            </tr>
-            </thead>
-            <tbody>
-                {% for log in page_obj %}
-                    <tr>
-                        <td>{{ log.ip }}</td>
-                        <td>{{ log.user_agent }}</td>
-                        <td>{{ log.timestamp|date:"d.m.Y H:i:s"}}</td>
-                        <td>
-                            <div class="btn-group btn-group-sm" role="group">
-                                <a data-bs-toggle="tooltip" data-bs-placement="top" title="Detail"
-                                   href="{% url "admin_panel:admin_user_auth_log_detail" log.id %}"
-                                   class="btn btn-outline-primary">
-                                    <i class="bi bi-eye-fill"></i>
-                                </a>
-                                <a data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"
-                                   href="{% url "admin_panel:admin_user_auth_log_delete" log.id %}"
-                                   class="btn btn-outline-danger"
-                                   onclick="return confirm('Are you sure you want to delete?');">
-                                    <i class="bi bi-trash-fill"></i>
-                                </a>
-                            </div>
-                        </td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-        {% if page_obj.has_other_pages %} {% include "paginator.html" %} {% endif %}
-    {% else %}
-        <div class="alert alert-primary" role="alert">
-            Logs not found...
+<div class="uk-container uk-container-large uk-padding">
+    <div class="app-list-head uk-margin-bottom">
+        <div class="app-list-head-left">
+            <span class="app-stat-icon" uk-icon="icon: clock"></span>
+            <div>
+                <h1 class="uk-h3 uk-margin-remove-bottom">Profile Authentication History <sup>{{ log_count }}</sup></h1>
+                <div class="uk-text-muted">Authorization records</div>
+            </div>
         </div>
+        {% if has_logs %}
+            <a class="uk-button uk-button-danger" href="{% url 'admin_panel:admin_user_auth_log_all_delete' user.id %}" onclick="return confirm('Are you sure? All entries will be deleted permanently. Entries will be deleted: {{ log_count }}')"><span uk-icon="icon: trash"></span> Delete all <sup>{{ log_count }}</sup></a>
+        {% endif %}
+    </div>
+    {% if has_logs %}
+        <div class="uk-card uk-card-default">
+            <div class="uk-card-body uk-table-responsive uk-padding-remove-top">
+                <table id="logsTable" class="uk-table uk-table-divider uk-table-middle">
+                    <thead>
+                    <tr><th>IP</th><th>User Agent</th><th>Date</th><th class="uk-text-right">Actions</th></tr>
+                    </thead>
+                    <tbody>
+                    {% for log in page_obj %}
+                        <tr>
+                            <td>{{ log.ip }}</td>
+                            <td>{{ log.user_agent }}</td>
+                            <td>{{ log.timestamp|date:"d.m.Y H:i:s" }}</td>
+                            <td class="uk-text-right">
+                                <div class="uk-flex uk-flex-right uk-grid-small uk-child-width-auto" uk-grid>
+                                    <div><a class="uk-button uk-button-small" uk-icon="icon: eye" uk-tooltip="title: Detail" href="{% url 'admin_panel:admin_user_auth_log_detail' log.id %}"></a></div>
+                                    <div><a class="uk-button uk-button-small uk-button-danger" uk-icon="icon: trash" uk-tooltip="title: Delete" onclick="return confirm('Are you sure you want to delete?');" href="{% url 'admin_panel:admin_user_auth_log_delete' log.id %}"></a></div>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% if page_obj.has_other_pages %}
+                <div class="uk-card-footer">
+                    <ul class="uk-pagination uk-flex-center" uk-margin>
+                        {% if page_obj.has_previous %}
+                            <li><a href="?page=1"><span uk-icon="icon: chevron-double-left"></span></a></li>
+                            <li><a href="?page={{ page_obj.previous_page_number }}"><span uk-icon="icon: chevron-left"></span></a></li>
+                        {% else %}
+                            <li class="uk-disabled"><span uk-icon="icon: chevron-double-left"></span></li>
+                            <li class="uk-disabled"><span uk-icon="icon: chevron-left"></span></li>
+                        {% endif %}
+                        <li class="uk-active"><span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+                        {% if page_obj.has_next %}
+                            <li><a href="?page={{ page_obj.next_page_number }}"><span uk-icon="icon: chevron-right"></span></a></li>
+                            <li><a href="?page={{ page_obj.paginator.num_pages }}"><span uk-icon="icon: chevron-double-right"></span></a></li>
+                        {% else %}
+                            <li class="uk-disabled"><span uk-icon="icon: chevron-right"></span></li>
+                            <li class="uk-disabled"><span uk-icon="icon: chevron-double-right"></span></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            {% endif %}
+        </div>
+    {% else %}
+        <div class="uk-alert uk-alert-primary" uk-alert><span uk-icon="icon: info"></span> Logs not found...</div>
     {% endif %}
-
+</div>
 {% endblock %}
