@@ -1,5 +1,9 @@
+import logging
+
 from django.conf import settings
 from django.db import models
+
+logger = logging.getLogger(__name__)
 
 
 class UserAuthLog(models.Model):
@@ -14,7 +18,6 @@ class UserAuthLog(models.Model):
     ip = models.GenericIPAddressField()
     user_agent = models.TextField()
     timestamp = models.DateTimeField(auto_now_add=True)
-
     country = models.CharField(max_length=100, blank=True, null=True)
     country_code = models.CharField(max_length=10, blank=True, null=True)
     region = models.CharField(max_length=100, blank=True, null=True)
@@ -47,7 +50,9 @@ class UserAuthLog(models.Model):
         try:
             ip_service = IPInfoService(self.ip)
             ip_data = ip_service.get_info()
-
+        except ValueError as exc:
+            logger.warning("IP info lookup failed for %s: %s", self.ip, exc, exc_info=True)
+        else:
             self.country = ip_data.get('country')
             self.country_code = ip_data.get('countryCode')
             self.region = ip_data.get('region')
@@ -64,7 +69,5 @@ class UserAuthLog(models.Model):
             self.is_proxy = ip_data.get('proxy', False)
             self.is_hosting = ip_data.get('hosting', False)
             self.is_updated = True
-            return super().save(*args, **kwargs)
 
-        except Exception:
-            raise
+        return super().save(*args, **kwargs)
