@@ -100,14 +100,29 @@
             <aside class="uk-visible@m uk-width-1-5@xl uk-width-1-4@l uk-width-1-3@m app-sidebar">
                 <nav aria-label="Main navigation">
                     <ul class="uk-nav uk-nav-default app-side-nav">
-                        <li class="{% if request.resolver_match.url_name == 'user_detail' or request.resolver_match.url_name == 'user_update' %}uk-active{% endif %}">
+                        <li class="uk-nav-header app-nav-header">Main</li>
+                        <li class="{% if request.resolver_match.url_name == 'user_detail' %}uk-active{% endif %}">
                             <a href="{% url 'users:user_detail' %}"><span uk-icon="icon: user"></span><span>Profile</span></a>
                         </li>
-                        <li class="{% if request.resolver_match.url_name == 'smart_password_list' %}uk-active{% endif %}">
+                        <li class="{% if request.resolver_match.url_name == 'smart_password_list' or request.resolver_match.url_name == 'smart_password_create' or request.resolver_match.url_name == 'smart_password_generate' or request.resolver_match.url_name == 'smart_password_update' %}uk-active{% endif %}">
                             <a href="{% url 'smart_passwords:smart_password_list' %}"><span uk-icon="icon: lock"></span><span>Smart Passwords</span></a>
                         </li>
+                        <li class="uk-nav-header app-nav-header">Account</li>
+                        <li class="{% if request.resolver_match.url_name == 'user_update' %}uk-active{% endif %}">
+                            <a href="{% url 'users:user_update' %}"><span uk-icon="icon: settings"></span><span>Settings</span></a>
+                        </li>
+                        <li class="{% if request.resolver_match.url_name == 'two_factor_manage' or request.resolver_match.url_name == 'two_factor_setup' or request.resolver_match.url_name == 'two_factor_disable' %}uk-active{% endif %}">
+                            {% if request.user.is_2fa_enabled %}
+                                <a href="{% url 'users:two_factor_manage' %}"><span uk-icon="icon: lock"></span><span>Two Factor Manage</span></a>
+                            {% else %}
+                                <a href="{% url 'users:two_factor_setup' %}"><span uk-icon="icon: lock"></span><span>Enable 2FA</span></a>
+                            {% endif %}
+                        </li>
+                        <li class="{% if request.resolver_match.url_name == 'password_change' %}uk-active{% endif %}">
+                            <a href="{% url 'users:password_change' %}"><span uk-icon="icon: key"></span><span>Change password</span></a>
+                        </li>
                         {% if request.user.is_superuser %}
-                            <li class="uk-nav-header app-nav-header">Admin panel</li>
+                            <li class="uk-nav-header app-nav-header">Admin</li>
                             <li class="{% if request.resolver_match.url_name == 'admin_panel' %}uk-active{% endif %}">
                                 <a href="{% url 'admin_panel:admin_panel' %}"><span uk-icon="icon: settings"></span><span>Admin Panel</span></a>
                             </li>
@@ -147,11 +162,21 @@
                 </div>
             </div>
             <ul class="uk-nav uk-nav-default app-side-nav">
+                <li class="uk-nav-header app-nav-header">Main</li>
                 <li class="{% if request.resolver_match.url_name == 'user_detail' %}uk-active{% endif %}"><a href="{% url 'users:user_detail' %}"><span uk-icon="icon: user"></span><span>Profile</span></a></li>
-                <li class="{% if request.resolver_match.url_name == 'smart_password_list' %}uk-active{% endif %}"><a href="{% url 'smart_passwords:smart_password_list' %}"><span uk-icon="icon: lock"></span><span>Smart Passwords</span></a></li>
+                <li class="{% if request.resolver_match.url_name == 'smart_password_list' or request.resolver_match.url_name == 'smart_password_create' or request.resolver_match.url_name == 'smart_password_generate' or request.resolver_match.url_name == 'smart_password_update' %}uk-active{% endif %}"><a href="{% url 'smart_passwords:smart_password_list' %}"><span uk-icon="icon: lock"></span><span>Smart Passwords</span></a></li>
+                <li class="uk-nav-header app-nav-header">Account</li>
+                <li class="{% if request.resolver_match.url_name == 'user_update' %}uk-active{% endif %}"><a href="{% url 'users:user_update' %}"><span uk-icon="icon: settings"></span><span>Settings</span></a></li>
+                <li class="{% if request.resolver_match.url_name == 'two_factor_manage' or request.resolver_match.url_name == 'two_factor_setup' or request.resolver_match.url_name == 'two_factor_disable' %}uk-active{% endif %}">
+                    {% if request.user.is_2fa_enabled %}
+                        <a href="{% url 'users:two_factor_manage' %}"><span uk-icon="icon: lock"></span><span>Two Factor Manage</span></a>
+                    {% else %}
+                        <a href="{% url 'users:two_factor_setup' %}"><span uk-icon="icon: lock"></span><span>Enable 2FA</span></a>
+                    {% endif %}
+                </li>
+                <li class="{% if request.resolver_match.url_name == 'password_change' %}uk-active{% endif %}"><a href="{% url 'users:password_change' %}"><span uk-icon="icon: key"></span><span>Change password</span></a></li>
                 {% if request.user.is_superuser %}
-                    <li class="uk-nav-divider"></li>
-                    <li class="uk-nav-header app-nav-header">Admin panel</li>
+                    <li class="uk-nav-header app-nav-header">Admin</li>
                     <li class="{% if request.resolver_match.url_name == 'admin_panel' %}uk-active{% endif %}"><a href="{% url 'admin_panel:admin_panel' %}"><span uk-icon="icon: settings"></span><span>Admin Panel</span></a></li>
                     <li><a target="_blank" rel="noopener noreferrer" href="{% url 'admin:index' %}"><span uk-icon="icon: desktop"></span><span>Admin (Django)</span></a></li>
                 {% endif %}
