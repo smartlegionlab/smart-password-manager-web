@@ -1,122 +1,80 @@
 {% extends 'base.html' %}
-{% load static %}
-
 {% block title %}Setup 2FA{% endblock %}
-
 {% block content %}
-<div class="container mt-5 pt-4">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card" style="background: black !important; box-shadow: 0 0 5px #1b9dec;">
-                <div class="card-body">
-                    <h2 class="text-center mb-4">🔐 Setup Two-Factor Authentication</h2>
-                    
-                    <div class="alert alert-dark">
-                        <strong>Step 1:</strong> Install an authenticator app like <a target="_blank" href="https://github.com/smartlegionlab/smart-2fa-manager-android">Smart 2FA Manager</a>, Google Authenticator, Microsoft Authenticator, or Authy.
-                    </div>
-                    
-                    <div class="text-center mb-4">
-                        <h5>Step 2: Scan this QR code</h5>
-                        <img src="data:image/png;base64,{{ qr_code }}" alt="QR Code" class="img-fluid border p-3 bg-white" style="max-width: 250px;">
-                        <p class="mt-2 text-muted">Or enter this secret manually: <code>{{ secret }}</code></p>
-                    </div>
-                    
-                    <form method="post" id="twoFactorSetupForm">
-                        {% csrf_token %}
-                        <div class="mb-3">
-                            <label for="{{ form.verification_code.id_for_label }}" class="form-label">
-                                Step 3: Enter verification code
-                            </label>
-                            <input type="text" 
-                                   name="verification_code" 
-                                   id="id_verification_code"
-                                   class="form-control text-center"
-                                   placeholder="Enter 6-digit code"
-                                   maxlength="6"
-                                   autocomplete="off"
-                                   required>
-                            {% if form.verification_code.errors %}
-                                <div class="invalid-feedback d-block">
-                                    {{ form.verification_code.errors }}
-                                </div>
-                            {% endif %}
-                        </div>
-                        
-                        <div class="text-center">
-                            <button type="submit" class="btn btn-primary" id="verifyBtn">
-                                <i class="bi bi-shield-check"></i> Verify and Enable 2FA
-                            </button>
-                            <a href="{% url 'users:user_update' %}" class="btn btn-secondary">Cancel</a>
-                        </div>
-                    </form>
+<section class="uk-section uk-section-large app-auth">
+    <div class="uk-container">
+        <div class="uk-card uk-card-default app-auth-card">
+            <div class="uk-card-body">
+                <div class="app-auth-logo">
+                    <svg width="44" height="44" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <rect width="16" height="16" rx="4" fill="#e3b341"/>
+                        <path d="M8 2a2.6 2.6 0 0 1 2.6 2.6V6h.8a1.3 1.3 0 0 1 1.3 1.3v4.4A1.3 1.3 0 0 1 11.4 13H4.6A1.3 1.3 0 0 1 3.3 11.7V7.3A1.3 1.3 0 0 1 4.6 6h.8V4.6A2.6 2.6 0 0 1 8 2Zm0 1.2a1.4 1.4 0 0 0-1.4 1.4V6h2.8V4.6A1.4 1.4 0 0 0 8 3.2Zm0 5.4a.65.65 0 0 1 .65.65v.9a.65.65 0 0 1-1.3 0v-.9A.65.65 0 0 1 8 8.6Z" fill="#141414"/>
+                    </svg>
                 </div>
+                <h1 class="uk-h3 app-auth-title"><span uk-icon="icon: lock"></span> Setup Two-Factor Authentication</h1>
+
+                <div class="uk-alert uk-alert-primary uk-margin-bottom" uk-alert>
+                    <strong>Step 1:</strong> Install an authenticator app like <a target="_blank" rel="noopener noreferrer" href="https://github.com/smartlegionlab/smart-2fa-manager-android">Smart 2FA Manager</a>, Google Authenticator, Microsoft Authenticator, or Authy.
+                </div>
+
+                <div class="uk-text-center uk-margin">
+                    <h5 class="uk-h5">Step 2: Scan this QR code</h5>
+                    <div style="background: #fff; padding: 12px; display: inline-block; border-radius: 12px; box-shadow: 0 0 0 1px var(--border);">
+                        <img src="data:image/png;base64,{{ qr_code }}" alt="QR Code" style="max-width: 220px; display: block;">
+                    </div>
+                    <p class="uk-text-muted uk-margin-small-top">Or enter this secret manually: <code>{{ secret }}</code></p>
+                </div>
+
+                <form class="app-auth-form" method="post" id="twoFactorSetupForm">
+                    {% csrf_token %}
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="id_verification_code">Step 3: Enter verification code</label>
+                        <div class="uk-form-controls">
+                            <input class="uk-input uk-text-center" type="text" name="verification_code" id="id_verification_code"
+                                   placeholder="Enter 6-digit code" maxlength="6" autocomplete="off" required>
+                        </div>
+                        {% if form.verification_code.errors %}
+                            <div class="uk-form-danger uk-margin-small-top">{{ form.verification_code.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="uk-text-center">
+                        <button class="uk-button uk-button-primary" type="submit" id="verifyBtn">
+                            <span uk-icon="icon: check"></span> Verify and Enable 2FA
+                        </button>
+                        <a class="uk-button uk-button-default" href="{% url 'users:user_update' %}">Cancel</a>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
-</div>
-
-{% include 'loading_modal.html' %}
-
+</section>
+{% endblock %}
+{% block js %}
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    const form = document.getElementById('twoFactorSetupForm');
-    const verifyBtn = document.getElementById('verifyBtn');
-    let formSubmitted = false;
-    
-    if (form) {
-        form.addEventListener('submit', function(e) {
-            if (formSubmitted) {
-                e.preventDefault();
-                return false;
-            }
-            
-            const code = document.getElementById('id_verification_code').value.trim();
-            
-            if (!code) {
-                e.preventDefault();
-                alert('Please enter the verification code');
-                return false;
-            }
-            
-            if (code.length !== 6) {
-                e.preventDefault();
-                alert('Verification code must be 6 digits');
-                return false;
-            }
-            
-            if (!/^\d+$/.test(code)) {
-                e.preventDefault();
-                alert('Verification code must contain only digits');
-                return false;
-            }
-            
-            formSubmitted = true;
-            
-            showLoadingModal(
-                'Enabling Two-Factor Authentication...',
-                'Verifying your code and generating backup codes'
-            );
-            
-            verifyBtn.disabled = true;
-            verifyBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Processing...';
-            
-            return true;
-        });
-    }
-});
+    document.addEventListener('DOMContentLoaded', function () {
+        var form = document.getElementById('twoFactorSetupForm');
+        var verifyBtn = document.getElementById('verifyBtn');
+        var formSubmitted = false;
+        function notify(message, status) {
+            UIkit.notification({ message: message, status: status || 'success', pos: 'top-right', timeout: 5000 });
+        }
+        if (form) {
+            form.addEventListener('submit', function (e) {
+                if (formSubmitted) { e.preventDefault(); return false; }
+                var code = document.getElementById('id_verification_code').value.trim();
+                if (!code) { e.preventDefault(); notify('Please enter the verification code', 'danger'); return false; }
+                if (code.length !== 6) { e.preventDefault(); notify('Verification code must be 6 digits', 'danger'); return false; }
+                if (!/^\d+$/.test(code)) { e.preventDefault(); notify('Verification code must contain only digits', 'danger'); return false; }
+                formSubmitted = true;
+                showLoadingModal('Enabling Two-Factor Authentication...', 'Verifying your code and generating backup codes');
+                verifyBtn.disabled = true;
+                verifyBtn.innerHTML = '<span uk-spinner="ratio: 0.6"></span> Processing...';
+                return true;
+            });
+        }
+    });
 </script>
-
 <style>
-    #id_verification_code {
-        font-size: 1.5rem;
-        text-align: center;
-        letter-spacing: 5px;
-        font-family: monospace;
-    }
-    
-    #id_verification_code:focus {
-        border-color: #0d6efd;
-        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
-    }
+    #id_verification_code { font-size: 1.5rem; text-align: center; letter-spacing: 5px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 </style>
 {% endblock %}

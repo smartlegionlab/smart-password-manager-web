@@ -1,51 +1,48 @@
 {% extends 'base.html' %}
-{% load static %}
-
 {% block title %}Manage 2FA{% endblock %}
-
 {% block content %}
-<div class="container mt-5 pt-4">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card mb-4" style="background: black !important; box-shadow: 0 0 5px #1b9dec;">
-                <div class="card-body">
-                    <h2 class="text-center mb-4">🔐 Two-Factor Authentication</h2>
-                    
-                    <div class="alert alert-success">
-                        <strong>✓ 2FA is ENABLED</strong><br>
-                        Your account is protected with two-factor authentication.
-                    </div>
-                    
-                    <h5>Backup Codes</h5>
-                    <p>Backup codes can be used to access your account if you lose access to your authenticator app.</p>
-                    
-                    {% if has_backup_codes %}
-                        <p class="text-success">✓ You have active backup codes</p>
-                    {% else %}
-                        <p class="text-warning">⚠ No backup codes generated</p>
-                    {% endif %}
-                    
-                    <form method="post">
-                        {% csrf_token %}
-                        <button type="submit" name="regenerate_backup_codes" class="btn btn-warning">
-                            🔄 Regenerate Backup Codes
-                        </button>
-                    </form>
-                    
-                    <hr>
-                    
-                    <h5 class="text-danger">Danger Zone</h5>
-                    <p>Disabling 2FA will make your account less secure.</p>
-                    <a href="{% url 'users:two_factor_disable' %}" class="btn btn-danger">
-                        ❌ Disable 2FA
-                    </a>
-                    
-                    <div class="text-center mt-4">
-                        <a href="{% url 'users:user_update' %}" class="btn btn-secondary">Back to Settings</a>
-                    </div>
+<section class="uk-section uk-section-large app-auth">
+    <div class="uk-container">
+        <div class="uk-card uk-card-default app-auth-card">
+            <div class="uk-card-body">
+                <div class="app-auth-logo">
+                    <svg width="44" height="44" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <rect width="16" height="16" rx="4" fill="#e3b341"/>
+                        <path d="M8 2a2.6 2.6 0 0 1 2.6 2.6V6h.8a1.3 1.3 0 0 1 1.3 1.3v4.4A1.3 1.3 0 0 1 11.4 13H4.6A1.3 1.3 0 0 1 3.3 11.7V7.3A1.3 1.3 0 0 1 4.6 6h.8V4.6A2.6 2.6 0 0 1 8 2Zm0 1.2a1.4 1.4 0 0 0-1.4 1.4V6h2.8V4.6A1.4 1.4 0 0 0 8 3.2Zm0 5.4a.65.65 0 0 1 .65.65v.9a.65.65 0 0 1-1.3 0v-.9A.65.65 0 0 1 8 8.6Z" fill="#141414"/>
+                    </svg>
+                </div>
+                <h1 class="uk-h3 app-auth-title"><span uk-icon="icon: lock"></span> Two-Factor Authentication</h1>
+
+                <div class="uk-alert uk-alert-success uk-margin-bottom" uk-alert>
+                    <span uk-icon="icon: check"></span> <strong>2FA is ENABLED</strong>
+                    <p class="uk-margin-small-top uk-margin-remove-bottom">Your account is protected with two-factor authentication.</p>
+                </div>
+
+                <h5 class="uk-h5 uk-margin-remove-bottom">Backup Codes</h5>
+                <p class="uk-text-muted">Backup codes can be used to access your account if you lose access to your authenticator app.</p>
+                {% if has_backup_codes %}
+                    <p class="uk-text-success"><span uk-icon="icon: check"></span> You have active backup codes</p>
+                {% else %}
+                    <p class="uk-text-warning"><span uk-icon="icon: warning"></span> No backup codes generated</p>
+                {% endif %}
+                <form method="post" class="uk-margin">
+                    {% csrf_token %}
+                    <button class="uk-button uk-button-default" type="submit" name="regenerate_backup_codes">
+                        <span uk-icon="icon: refresh"></span> Regenerate Backup Codes
+                    </button>
+                </form>
+
+                <hr class="uk-divider">
+                <h5 class="uk-h5 uk-text-danger"><span uk-icon="icon: warning"></span> Danger Zone</h5>
+                <p class="uk-text-muted">Disabling 2FA will make your account less secure.</p>
+                <a class="uk-button uk-button-danger" href="{% url 'users:two_factor_disable' %}">
+                    <span uk-icon="icon: close"></span> Disable 2FA
+                </a>
+                <div class="uk-text-center uk-margin-top">
+                    <a class="uk-button uk-button-default" href="{% url 'users:user_update' %}">Back to Settings</a>
                 </div>
             </div>
         </div>
     </div>
-</div>
+</section>
 {% endblock %}

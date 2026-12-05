@@ -1,206 +1,101 @@
 {% extends 'base.html' %}
-{% load static %}
-
 {% block title %}2FA Verification{% endblock %}
-
-{% block main %}
-<div class="container mt-5 pt-4">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card" style="background: black !important; box-shadow: 0 0 5px #1b9dec;">
-                <div class="card-body">
-                    <h2 class="text-center mb-4">🔐 Two-Factor Authentication</h2>
-                    <p class="text-center text-muted">Please enter the verification code from your authenticator app or a backup code.</p>
-                    
-                    <form method="post" id="twoFactorVerifyForm">
-                        {% csrf_token %}
-                        <div class="mb-3">
-                            <label for="id_code" class="form-label">Verification Code</label>
-                            <input type="text" 
-                                   name="code" 
-                                   id="id_code"
-                                   class="form-control text-center"
-                                   placeholder="Enter 6-digit code or backup code"
-                                   autocomplete="off"
-                                   maxlength="8"
-                                   autofocus
-                                   required>
-                            <div class="form-text text-center mt-2">
-                                Enter 6-digit code from authenticator app or 8-character backup code
-                            </div>
-                            {% if form.code.errors %}
-                                <div class="invalid-feedback d-block text-center">
-                                    {{ form.code.errors }}
-                                </div>
-                            {% endif %}
-                        </div>
-                        
-                        {% if remaining_attempts is not None %}
-                            <div class="alert {% if remaining_attempts <= 1 %}alert-warning{% else %}alert-dark{% endif %} text-center">
-                                <i class="bi bi-info-circle"></i> 
-                                Attempts remaining: {{ remaining_attempts }} of {{ max_attempts }}
-                                {% if remaining_attempts == 1 %}
-                                    <br><small class="text-danger">⚠️ Last attempt!</small>
-                                {% endif %}
-                            </div>
-                        {% endif %}
-                        
-                        {% if failed_attempts > 0 %}
-                            <div class="text-center text-muted small mb-3">
-                                <i class="bi bi-exclamation-triangle"></i> 
-                                Failed attempts: {{ failed_attempts }} of {{ max_attempts }}
-                            </div>
-                        {% endif %}
-                        
-                        <div class="text-center">
-                            <button type="submit" class="btn btn-primary btn-lg px-5" id="verifyBtn">
-                                <i class="bi bi-shield-check"></i> Verify
-                            </button>
-                        </div>
-                        
-                        <div class="text-center mt-3">
-                            <a href="{% url 'users:login' %}" class="text-decoration-none">
-                                <i class="bi bi-arrow-left"></i> Back to Login
-                            </a>
-                        </div>
-                    </form>
+{% block content %}
+<section class="uk-section uk-section-large app-auth">
+    <div class="uk-container">
+        <div class="uk-card uk-card-default app-auth-card">
+            <div class="uk-card-body">
+                <div class="app-auth-logo">
+                    <svg width="44" height="44" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <rect width="16" height="16" rx="4" fill="#e3b341"/>
+                        <path d="M8 2a2.6 2.6 0 0 1 2.6 2.6V6h.8a1.3 1.3 0 0 1 1.3 1.3v4.4A1.3 1.3 0 0 1 11.4 13H4.6A1.3 1.3 0 0 1 3.3 11.7V7.3A1.3 1.3 0 0 1 4.6 6h.8V4.6A2.6 2.6 0 0 1 8 2Zm0 1.2a1.4 1.4 0 0 0-1.4 1.4V6h2.8V4.6A1.4 1.4 0 0 0 8 3.2Zm0 5.4a.65.65 0 0 1 .65.65v.9a.65.65 0 0 1-1.3 0v-.9A.65.65 0 0 1 8 8.6Z" fill="#141414"/>
+                    </svg>
                 </div>
+                <h1 class="uk-h3 app-auth-title"><span uk-icon="icon: lock"></span> Two-Factor Authentication</h1>
+                <p class="uk-text-center uk-text-muted uk-margin-bottom">Please enter the verification code from your authenticator app or a backup code.</p>
+
+                <div class="uk-alert uk-alert-primary uk-margin-bottom" uk-alert>
+                    <span uk-icon="icon: info"></span> Enter 6-digit code from authenticator app or 8-character backup code.
+                </div>
+
+                {% if remaining_attempts is not None %}
+                    <div class="uk-alert {% if remaining_attempts <= 1 %}uk-alert-warning{% else %}uk-alert-primary{% endif %} uk-text-center" uk-alert>
+                        Attempts remaining: {{ remaining_attempts }} of {{ max_attempts }}
+                        {% if remaining_attempts == 1 %}
+                            <br><span class="uk-text-danger">Last attempt!</span>
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+                {% if failed_attempts > 0 %}
+                    <div class="uk-text-center uk-text-muted uk-margin-bottom">
+                        Failed attempts: {{ failed_attempts }} of {{ max_attempts }}
+                    </div>
+                {% endif %}
+
+                <form class="app-auth-form" method="post" id="twoFactorVerifyForm">
+                    {% csrf_token %}
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="id_code">Verification Code</label>
+                        <div class="uk-form-controls">
+                            <input class="uk-input uk-text-center" type="text" name="code" id="id_code"
+                                   placeholder="Enter 6-digit code or backup code"
+                                   autocomplete="off" maxlength="8" autofocus required>
+                        </div>
+                        {% if form.code.errors %}
+                            <div class="uk-form-danger uk-margin-small-top uk-text-center">{{ form.code.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <button class="uk-button uk-button-primary uk-width-1-1" type="submit" id="verifyBtn">
+                        <span uk-icon="icon: check"></span> Verify
+                    </button>
+                    <div class="uk-text-center uk-margin-top">
+                        <a class="uk-link-text" href="{% url 'users:login' %}"><span uk-icon="icon: arrow-left"></span> Back to Login</a>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
-</div>
-
-{% include 'loading_modal.html' %}
-
+</section>
+{% endblock %}
+{% block js %}
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    const form = document.getElementById('twoFactorVerifyForm');
-    const verifyBtn = document.getElementById('verifyBtn');
-    const codeInput = document.getElementById('id_code');
-    let formSubmitted = false;
-    
-    if (codeInput) {
-        codeInput.focus();
-    }
-    
-    if (form) {
-        form.addEventListener('submit', function(e) {
-            if (formSubmitted) {
-                e.preventDefault();
-                return false;
-            }
-            
-            const code = codeInput.value.trim();
-            
-            if (!code) {
-                e.preventDefault();
-                showError('Please enter your verification code');
-                return false;
-            }
-            
-            if (code.length === 6 && !/^\d+$/.test(code)) {
-                e.preventDefault();
-                showError('TOTP code must contain only digits (0-9)');
-                return false;
-            }
-            
-            if (code.length === 8 && !/^[A-Z0-9]+$/.test(code)) {
-                e.preventDefault();
-                showError('Backup code must contain only uppercase letters and numbers');
-                return false;
-            }
-            
-            formSubmitted = true;
-            
-            if (code.length === 8) {
-                showLoadingModal(
-                    'Verifying backup code...',
-                    'Please wait while we validate your backup code'
-                );
-            } else {
-                showLoadingModal(
-                    'Verifying authentication code...',
-                    'Please wait while we verify your code'
-                );
-            }
-            
-            verifyBtn.disabled = true;
-            verifyBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Verifying...';
-            
-            return true;
-        });
-        
-        if (codeInput) {
-            codeInput.addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    form.dispatchEvent(new Event('submit'));
+    document.addEventListener('DOMContentLoaded', function () {
+        var form = document.getElementById('twoFactorVerifyForm');
+        var verifyBtn = document.getElementById('verifyBtn');
+        var codeInput = document.getElementById('id_code');
+        var formSubmitted = false;
+
+        function notify(message, status) {
+            UIkit.notification({ message: message, status: status || 'success', pos: 'top-right', timeout: 5000 });
+        }
+
+        if (codeInput) codeInput.focus();
+
+        if (form) {
+            form.addEventListener('submit', function (e) {
+                if (formSubmitted) { e.preventDefault(); return false; }
+                var code = codeInput.value.trim();
+                if (!code) { e.preventDefault(); notify('Please enter your verification code', 'danger'); return false; }
+                if (code.length === 6 && !/^\d+$/.test(code)) { e.preventDefault(); notify('TOTP code must contain only digits (0-9)', 'danger'); return false; }
+                if (code.length === 8 && !/^[A-Z0-9]+$/.test(code)) { e.preventDefault(); notify('Backup code must contain only uppercase letters and numbers', 'danger'); return false; }
+                formSubmitted = true;
+                if (code.length === 8) {
+                    showLoadingModal('Verifying backup code...', 'Please wait while we validate your backup code');
+                } else {
+                    showLoadingModal('Verifying authentication code...', 'Please wait while we verify your code');
                 }
+                verifyBtn.disabled = true;
+                verifyBtn.innerHTML = '<span uk-spinner="ratio: 0.6"></span> Verifying...';
+                return true;
+            });
+            codeInput.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') { e.preventDefault(); form.dispatchEvent(new Event('submit')); }
             });
         }
-    }
-    
-    function showError(message) {
-        const errorDiv = document.createElement('div');
-        errorDiv.className = 'alert alert-danger alert-dismissible fade show mt-3';
-        errorDiv.role = 'alert';
-        errorDiv.innerHTML = `
-            <i class="bi bi-exclamation-triangle-fill me-2"></i>
-            ${message}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        `;
-        
-        form.insertAdjacentElement('afterend', errorDiv);
-        
-        setTimeout(() => {
-            if (errorDiv && errorDiv.remove) {
-                errorDiv.remove();
-            }
-        }, 5000);
-        
-        if (codeInput) {
-            codeInput.value = '';
-            codeInput.focus();
-        }
-    }
-});
+    });
 </script>
-
 <style>
-    #id_code {
-        font-size: 1.3rem;
-        text-align: center;
-        letter-spacing: 3px;
-        font-family: monospace;
-        padding: 12px;
-    }
-    
-    #id_code:focus {
-        border-color: #0d6efd;
-        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
-        transform: scale(1.02);
-        transition: all 0.2s ease;
-    }
-    
-    .btn-lg {
-        padding: 12px 30px;
-        font-size: 1.1rem;
-    }
-    
-    @keyframes pulse {
-        0% {
-            transform: scale(1);
-        }
-        50% {
-            transform: scale(1.02);
-        }
-        100% {
-            transform: scale(1);
-        }
-    }
-    
-    .alert-danger {
-        animation: pulse 0.5s ease;
-    }
+    #id_code { font-size: 1.3rem; text-align: center; letter-spacing: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 </style>
 {% endblock %}

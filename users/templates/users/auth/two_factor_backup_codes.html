@@ -1,56 +1,57 @@
 {% extends 'base.html' %}
-{% load static %}
-
 {% block title %}Backup Codes{% endblock %}
-
 {% block content %}
-<div class="container mt-5 pt-4">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card" style="background: black !important; box-shadow: 0 0 5px #1b9dec;">
-                <div class="card-body">
-                    <h2 class="text-center mb-4">Backup Codes</h2>
-                    
-                    <div class="alert alert-warning">
-                        <strong>⚠️ Important:</strong> Save these backup codes in a safe place. Each code can be used only once.
-                        You will need them if you lose access to your authenticator app.
-                    </div>
-                    
-                    <div class="row mb-4">
-                        {% for code in backup_codes %}
-                            <div class="col-md-6 mb-2">
-                                <code class="bg-dark p-2 d-block text-center border rounded text-success">{{ code }}</code>
-                            </div>
-                        {% endfor %}
-                    </div>
-                    
-                    <div class="text-center">
-                        <button class="btn btn-secondary" onclick="copyCodes()">Copy to Clipboard</button>
-                        <button class="btn btn-success" onclick="downloadCodes()">Download as Text</button>
-                        <a href="{% url 'users:two_factor_manage' %}" class="btn btn-primary">Continue to Settings</a>
-                    </div>
+<section class="uk-section uk-section-large app-auth">
+    <div class="uk-container">
+        <div class="uk-card uk-card-default app-auth-card">
+            <div class="uk-card-body">
+                <div class="app-auth-logo">
+                    <svg width="44" height="44" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <rect width="16" height="16" rx="4" fill="#e3b341"/>
+                        <path d="M8 2a2.6 2.6 0 0 1 2.6 2.6V6h.8a1.3 1.3 0 0 1 1.3 1.3v4.4A1.3 1.3 0 0 1 11.4 13H4.6A1.3 1.3 0 0 1 3.3 11.7V7.3A1.3 1.3 0 0 1 4.6 6h.8V4.6A2.6 2.6 0 0 1 8 2Zm0 1.2a1.4 1.4 0 0 0-1.4 1.4V6h2.8V4.6A1.4 1.4 0 0 0 8 3.2Zm0 5.4a.65.65 0 0 1 .65.65v.9a.65.65 0 0 1-1.3 0v-.9A.65.65 0 0 1 8 8.6Z" fill="#141414"/>
+                    </svg>
+                </div>
+                <h1 class="uk-h3 app-auth-title"><span uk-icon="icon: lock"></span> Backup Codes</h1>
+                <div class="uk-alert uk-alert-warning app-auth-alert" uk-alert>
+                    <span uk-icon="icon: warning"></span> <strong>Important:</strong> Save these backup codes in a safe place. Each code can be used only once. You will need them if you lose access to your authenticator app.
+                </div>
+                <div class="uk-grid-small uk-child-width-1-2@s uk-margin" uk-grid>
+                    {% for code in backup_codes %}
+                        <div><code class="app-backup-code">{{ code }}</code></div>
+                    {% endfor %}
+                </div>
+                <div class="uk-flex uk-flex-wrap uk-child-width-auto uk-grid-small uk-margin-top" uk-grid>
+                    <div><button class="uk-button uk-button-default" type="button" onclick="copyCodes()"><span uk-icon="icon: copy"></span> Copy to Clipboard</button></div>
+                    <div><button class="uk-button uk-button-default" type="button" onclick="downloadCodes()"><span uk-icon="icon: download"></span> Download as Text</button></div>
+                    <div><a class="uk-button uk-button-primary" href="{% url 'users:two_factor_manage' %}"><span uk-icon="icon: arrow-right"></span> Continue to Settings</a></div>
                 </div>
             </div>
         </div>
     </div>
-</div>
-
+</section>
+{% endblock %}
+{% block js %}
 <script>
-function copyCodes() {
-    const codes = [...document.querySelectorAll('code')].map(code => code.textContent).join('\n');
-    navigator.clipboard.writeText(codes);
-    alert('Backup codes copied to clipboard!');
-}
-
-function downloadCodes() {
-    const codes = [...document.querySelectorAll('code')].map(code => code.textContent).join('\n');
-    const blob = new Blob([codes], {type: 'text/plain'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'Smart_Password_Manager_Backup_Codes.txt';
-    a.click();
-    URL.revokeObjectURL(url);
-}
+    function notify(message, status) {
+        UIkit.notification({ message: message, status: status || 'success', pos: 'top-right', timeout: 5000 });
+    }
+    function collectCodes() {
+        return [...document.querySelectorAll('.app-backup-code')].map(function (el) { return el.textContent.trim(); }).join('\n');
+    }
+    function copyCodes() {
+        navigator.clipboard.writeText(collectCodes()).then(function () { notify('Backup codes copied to clipboard!', 'success'); });
+    }
+    function downloadCodes() {
+        var blob = new Blob([collectCodes()], { type: 'text/plain' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'Smart_Password_Manager_Backup_Codes.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        notify('Backup codes downloaded!', 'success');
+    }
 </script>
 {% endblock %}
