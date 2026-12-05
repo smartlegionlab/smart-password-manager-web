@@ -726,7 +726,7 @@ a:hover, .uk-link:hover { color: var(--primary-hover); }
 .app-nav-header {
     margin: 10px 0 4px;
     padding: 0 12px;
-    color: var(--muted);
+    color: var(--text);
     font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -881,3 +881,9 @@ code {
 /* 47. Profile extras */
 .app-login-entry { transition: background 0.15s ease; padding: 6px; border-radius: 8px; }
 .app-login-entry:hover { background: var(--surface-2); }
+.app-login-agent {
+    display: block;
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}

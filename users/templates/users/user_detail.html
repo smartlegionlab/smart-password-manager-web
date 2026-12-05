@@ -61,7 +61,9 @@
                             <div class="uk-margin-small-top">
                                 {% if log.is_mobile %}<span class="uk-label"><span uk-icon="icon: phone"></span> Mobile</span>{% endif %}
                                 {% if log.is_proxy %}<span class="uk-label uk-label-warning"><span uk-icon="icon: warning"></span> Proxy/VPN</span>{% endif %}
-                                <small class="uk-text-muted uk-margin-left"><span uk-icon="icon: desktop"></span> {{ log.user_agent|truncatechars:50 }}</small>
+                            </div>
+                            <div class="uk-margin-small-top">
+                                <small class="uk-text-muted app-login-agent"><span uk-icon="icon: desktop"></span> {{ log.user_agent }}</small>
                             </div>
                         </li>
                     {% endfor %}
