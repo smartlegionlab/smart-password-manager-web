@@ -7,9 +7,9 @@
     --border-soft: #21262d;
     --text: #e6edf3;
     --muted: #8b949e;
-    --gold: #e3b341;
-    --gold-hover: #f0c75d;
-    --gold-soft: rgba(227, 179, 65, 0.14);
+    --gold: #0d6efd;
+    --gold-hover: #0b5ed7;
+    --gold-soft: rgba(13, 110, 253, 0.14);
     --success: #3fb950;
     --warning: #d29922;
     --danger: #f85149;
@@ -101,8 +101,8 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
 .uk-button { border-radius: 10px; transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease; }
 .uk-button-default { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
 .uk-button-default:hover { background: var(--surface-2); color: var(--text); border-color: var(--gold); transform: translateY(-1px); }
-.uk-button-primary { background: var(--gold); color: #141414; font-weight: 600; }
-.uk-button-primary:hover { background: var(--gold-hover); color: #141414; transform: translateY(-1px); box-shadow: 0 8px 22px rgba(227, 179, 65, 0.25); }
+.uk-button-primary { background: var(--gold); color: #fff; font-weight: 600; }
+.uk-button-primary:hover { background: var(--gold-hover); color: #fff; transform: translateY(-1px); box-shadow: 0 8px 22px rgba(13, 110, 253, 0.25); }
 .uk-button-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
 .uk-button-secondary:hover { background: var(--surface-2); color: var(--gold); border-color: var(--gold); }
 .uk-button-danger { background: var(--danger); color: #fff; }
@@ -182,13 +182,13 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     border-radius: 12px;
 }
 .uk-alert-success { background: rgba(63, 185, 80, 0.12); color: var(--success); border-color: rgba(63, 185, 80, 0.3); }
-.uk-alert-warning { background: var(--gold-soft); color: var(--warning); border-color: rgba(210, 153, 34, 0.3); }
+.uk-alert-warning { background: rgba(210, 153, 34, 0.14); color: var(--warning); border-color: rgba(210, 153, 34, 0.3); }
 .uk-alert-danger { background: rgba(248, 81, 73, 0.12); color: var(--danger); border-color: rgba(248, 81, 73, 0.3); }
 /* 14. Labels & badges */
 .uk-label { background: var(--surface-2); color: var(--text); border: 1px solid var(--border-soft); }
 .uk-label-success { background: rgba(63, 185, 80, 0.14); color: var(--success); }
-.uk-label-warning { background: var(--gold-soft); color: var(--warning); }
-.uk-badge { background: var(--gold); color: #141414; }
+.uk-label-warning { background: rgba(210, 153, 34, 0.14); color: var(--warning); }
+.uk-badge { background: var(--gold); color: #fff; }
 /* 15. Layout helpers */
 .app-page { min-height: calc(100vh - 160px); }
 .app-kicker {
@@ -240,8 +240,8 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(circle at 15% 30%, rgba(227, 179, 65, 0.08), transparent 40%),
-        radial-gradient(circle at 85% 10%, rgba(227, 179, 65, 0.1), transparent 35%);
+        radial-gradient(circle at 15% 30%, rgba(13, 110, 253, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 10%, rgba(13, 110, 253, 0.1), transparent 35%);
     pointer-events: none;
 }
 .app-hero-title {
@@ -256,7 +256,7 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     position: absolute;
     z-index: 0;
     border-radius: 50%;
-    border: 1px solid rgba(227, 179, 65, 0.25);
+    border: 1px solid rgba(13, 110, 253, 0.25);
 }
 .app-hero-ring-1 { width: 420px; height: 420px; top: -80px; right: -60px; }
 .app-hero-ring-2 { width: 300px; height: 300px; bottom: -60px; left: -70px; }
@@ -328,7 +328,7 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
 }
 .uk-card-default.uk-card-hover:hover .app-feature-icon {
     background: var(--gold);
-    color: #141414;
+    color: #fff;
     transform: scale(1.05);
 }
 .app-feature .uk-card-title,
@@ -370,7 +370,7 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     font-weight: 800;
     transition: background 0.2s ease, color 0.2s ease;
 }
-.app-step:hover .app-step-num { background: var(--gold); color: #141414; }
+.app-step:hover .app-step-num { background: var(--gold); color: #fff; }
 /* 21. CTA */
 .app-cta-card { background: linear-gradient(160deg, var(--surface-2), var(--surface)); }
 .app-cta-body { max-width: 680px; margin: 0 auto; text-align: center; }
@@ -403,11 +403,11 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
 }
 .app-side-nav.uk-nav-default > li > a:hover {
     color: var(--gold);
-    background: rgba(227, 179, 65, 0.07);
+    background: rgba(13, 110, 253, 0.07);
 }
 .app-side-nav.uk-nav-default > li.uk-active > a {
     color: var(--gold);
-    background: rgba(227, 179, 65, 0.12);
+    background: rgba(13, 110, 253, 0.12);
 }
 .app-side-foot { padding-top: 16px; border-top: 1px solid var(--border-soft); margin-top: 16px; }
 /* 24. Mobile menu */
@@ -445,7 +445,7 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     width: 18px;
     height: 18px;
     border-radius: 50% 50% 50% 0;
-    background: linear-gradient(135deg, var(--gold), #f4cf7d);
+    background: linear-gradient(135deg, var(--gold), #58a6ff);
 }
 .app-footer-contacts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 /* 26. Responsive */
@@ -485,7 +485,7 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
 /* 28. Profile */
 .app-profile-hero {
     background:
-        radial-gradient(circle at 90% 10%, rgba(227, 179, 65, 0.12), transparent 45%),
+        radial-gradient(circle at 90% 10%, rgba(13, 110, 253, 0.12), transparent 45%),
         linear-gradient(160deg, var(--surface-2), var(--surface));
 }
 .app-phero {
@@ -501,7 +501,7 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
 .app-phero-username { margin-top: 2px; }
 .app-phero-roles { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
 .app-phero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.app-avatar-gold { background: var(--gold); color: #141414; box-shadow: 0 0 0 6px var(--gold-soft); }
+.app-avatar-gold { background: var(--gold); color: #fff; box-shadow: 0 0 0 6px var(--gold-soft); }
 .app-avatar-xl { width: 96px; height: 96px; font-size: 2.1rem; flex-shrink: 0; }
 .app-role { display: inline-flex; align-items: center; gap: 8px; }
 .app-role-admin { background: rgba(248, 81, 73, 0.16); color: var(--danger); }
@@ -603,7 +603,7 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     background: var(--gold-soft);
     color: var(--gold);
 }
-.app-tile:hover .app-tile-icon { background: var(--gold); color: #141414; }
+.app-tile:hover .app-tile-icon { background: var(--gold); color: #fff; }
 .app-tile-title { font-weight: 700; color: var(--text); }
 .app-tile-sub { font-size: 0.82rem; color: var(--muted); }
 /* 31. Store dashboard */
@@ -745,12 +745,12 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     letter-spacing: 0.08em;
     text-align: center;
 }
-/* 40. UIkit notifications */
+/* 40. UIkit notifications (bottom-right) */
 .uk-notification-top-right {
-    top: 16px;
+    top: auto;
     right: 16px;
     left: auto;
-    bottom: auto;
+    bottom: 16px;
     width: 360px;
     max-width: calc(100vw - 32px);
 }
@@ -765,8 +765,8 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
 }
 .uk-notification-message-success {
     background: rgba(22, 27, 34, 0.92);
-    color: var(--gold);
-    border-color: rgba(227, 179, 65, 0.4);
+    color: var(--success);
+    border-color: rgba(63, 185, 80, 0.4);
 }
 .uk-notification-message-warning {
     background: rgba(22, 27, 34, 0.92);
@@ -781,7 +781,7 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
 .uk-notification-message-primary {
     background: rgba(22, 27, 34, 0.92);
     color: var(--gold);
-    border-color: rgba(227, 179, 65, 0.4);
+    border-color: rgba(13, 110, 253, 0.4);
 }
 .uk-notification-close {
     color: var(--muted);
@@ -790,14 +790,16 @@ a:hover, .uk-link:hover { color: var(--gold-hover); }
     color: var(--text);
 }
 @keyframes appNotifyIn {
-    from { opacity: 0; transform: translateX(30px); }
+    from { opacity: 0; transform: translateY(30px); }
     to { opacity: 1; transform: none; }
 }
 @media (max-width: 639px) {
     .uk-notification-top-right {
-        top: 12px;
-        right: 12px;
+        top: auto;
+        url: auto;
+        bottom: 12px;
         left: 12px;
+        right: 12px;
         width: auto;
     }
 }
@@ -875,10 +877,8 @@ code {
 .uk-accordion-title { color: var(--text); }
 .uk-accordion-title:hover { color: var(--gold); }
 .uk-accordion-title::before { filter: brightness(0) invert(1) opacity(0.6); }
-.uk-accordion-title:hover::before { filter: brightness(0) saturate(100%) invert(76%) sepia(47%) saturate(615%) hue-rotate(2deg); }
+.uk-accordion-title:hover::before { filter: brightness(0) invert(1) opacity(1); }
 .uk-accordion-content { color: var(--text); }
-
 /* 47. Profile extras */
 .app-login-entry { transition: background 0.15s ease; padding: 6px; border-radius: 8px; }
 .app-login-entry:hover { background: var(--surface-2); }
-
