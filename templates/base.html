@@ -190,6 +190,7 @@
                 <div class="app-footer-brand">
                     <span class="app-logo-mark-sm" aria-hidden="true"></span>
                     <span class="uk-text-bold">{% if site_config.name %}{{ site_config.name }}{% else %}Smart Password Manager{% endif %}</span>
+                    <span class="uk-text-muted uk-margin-small-left">{{ app_version }}</span>
                 </div>
                 <p class="uk-text-muted app-footer-desc">
                     Decentralized password manager. Passwords are regenerated on demand from your secret phrase, which never leaves your browser.
@@ -212,16 +213,17 @@
                 </ul>
             </div>
             <div class="uk-width-1-1@s uk-width-1-5@m">
-                <h4 class="app-footer-title">Smart Legion Lab</h4>
+                <h4 class="app-footer-title">Contact</h4>
                 <ul class="uk-list app-footer-links">
+                    <li><a href="mailto:{{ app_email }}"><span uk-icon="icon: mail"></span> {{ app_email }}</a></li>
                     <li><a href="https://github.com/smartlegionlab" target="_blank" rel="noopener"><span uk-icon="icon: github"></span> GitHub</a></li>
-                    <li><a href="https://smartlegionlab.com/" target="_blank" rel="noopener"><span uk-icon="icon: world"></span> smartlegionlab.com</a></li>
+                    <li><a href="https://smartlegionlab.github.io/" target="_blank" rel="noopener"><span uk-icon="icon: world"></span> smartlegionlab.github.io</a></li>
                 </ul>
             </div>
         </div>
         <div class="app-footer-bottom">
-            <span>© {% now "Y" %} Alexander Suvorov. All rights reserved.</span>
-            <span>Smart Legion Lab</span>
+            <span>© {% now "Y" %} {{ app_author }}. All rights reserved.</span>
+            <span>{{ app_version }} · Smart Legion Lab</span>
         </div>
     </div>
 </footer>

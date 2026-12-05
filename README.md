@@ -288,7 +288,8 @@ Smart Password Manager Web supports seamless metadata transfer across all platfo
 ### Technology Stack
 - **Backend**: Django 5.2+ (only for auth, metadata storage, and session management)
 - **Database**: PostgreSQL
-- **Frontend**: HTML5, CSS3, JavaScript
+- **Frontend**: HTML5, CSS3, JavaScript (UIkit 3)
+- **Client UI**: Dark responsive interface styled with UIkit components
 - **Client Crypto**: smartpasslib-js v4.0.0 (Web Crypto API)
 
 ## Cross-Platform Compatibility
