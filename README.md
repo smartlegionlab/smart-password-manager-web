@@ -2,6 +2,14 @@
 
 ---
 
+[![GitHub top language](https://img.shields.io/github/languages/top/smartlegionlab/smart-password-manager-web)](https://github.com/smartlegionlab/smart-password-manager-web)
+[![GitHub license](https://img.shields.io/github/license/smartlegionlab/smart-password-manager-web)](https://github.com/smartlegionlab/smart-password-manager-web/blob/master/LICENSE)
+[![GitHub release](https://img.shields.io/github/v/release/smartlegionlab/smart-password-manager-web)](https://github.com/smartlegionlab/smart-password-manager-web/)
+[![GitHub stars](https://img.shields.io/github/stars/smartlegionlab/smart-password-manager-web?style=social)](https://github.com/smartlegionlab/smart-password-manager-web/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/smartlegionlab/smart-password-manager-web?style=social)](https://github.com/smartlegionlab/smart-password-manager-web/network/members)
+
+---
+
 **Web-based smart password manager with deterministic password generation. Generate, manage, and retrieve passwords without storing them. Your secret phrase never leaves your browser.**
 
 **Decentralized by Design**: Unlike traditional password managers that store encrypted vaults on central servers, 
@@ -12,21 +20,9 @@ page and sync metadata; all cryptographic operations happen locally in your brow
 
 ---
 
-[![GitHub top language](https://img.shields.io/github/languages/top/smartlegionlab/smart-password-manager-web)](https://github.com/smartlegionlab/smart-password-manager-web)
-[![GitHub license](https://img.shields.io/github/license/smartlegionlab/smart-password-manager-web)](https://github.com/smartlegionlab/smart-password-manager-web/blob/master/LICENSE)
-[![GitHub release](https://img.shields.io/github/v/release/smartlegionlab/smart-password-manager-web)](https://github.com/smartlegionlab/smart-password-manager-web/)
-[![GitHub stars](https://img.shields.io/github/stars/smartlegionlab/smart-password-manager-web?style=social)](https://github.com/smartlegionlab/smart-password-manager-web/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/smartlegionlab/smart-password-manager-web?style=social)](https://github.com/smartlegionlab/smart-password-manager-web/network/members)
+## Interface Preview
 
----
-
-## ⚠️ Disclaimer
-
-**By using this software, you agree to the full disclaimer terms.**
-
-**Summary:** Software provided "AS IS" without warranty. You assume all risks.
-
-**Full legal disclaimer:** See [DISCLAIMER.md](https://github.com/smartlegionlab/smart-password-manager-web/blob/master/DISCLAIMER.md)
+![Web Interface](https://github.com/smartlegionlab/smart-password-manager-web/raw/master/data/images/smart_password_manager.png)
 
 ---
 
@@ -279,10 +275,6 @@ Smart Password Manager Web supports seamless metadata transfer across all platfo
 
 ---
 
-## Interface Preview
-
-![Web Interface](https://github.com/smartlegionlab/smart-password-manager-web/raw/master/data/images/smart_password_manager.png)
-
 ## Architecture
 
 ### Technology Stack
@@ -357,4 +349,13 @@ Copyright (©) 2026, [Alexander Suvorov](https://github.com/smartlegionlab)
 - **Documentation**: This [README](https://github.com/smartlegionlab/smart-password-manager-web/blob/master/README.md)
 
 ---
+
+## Disclaimer
+
+**By using this software, you agree to the full disclaimer terms.**
+
+**Summary:** Software provided "AS IS" without warranty. You assume all risks.
+
+**Full legal disclaimer:** See [DISCLAIMER.md](https://github.com/smartlegionlab/smart-password-manager-web/blob/master/DISCLAIMER.md)
+
 
