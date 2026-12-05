@@ -83,12 +83,7 @@
             var container = document.getElementById('django-messages');
             if (!container) return;
             container.querySelectorAll('[data-status]').forEach(function (el) {
-                UIkit.notification({
-                    message: el.textContent.trim(),
-                    status: el.getAttribute('data-status'),
-                    pos: 'top-right',
-                    timeout: 5000
-                });
+                UIkit.notification({ message: el.textContent.trim(), status: el.getAttribute('data-status'), pos: 'bottom-right', timeout: 5000 });
             });
             container.remove();
         });
@@ -136,9 +131,7 @@
         {% endif %}
     {% endblock %}
     <main class="uk-width-expand">
-        {% block main %}
-            {% block content %}{% endblock %}
-        {% endblock %}
+        {% block main %}{% block content %}{% endblock %}{% endblock %}
     </main>
 </div>
 <div id="offcanvas-menu" uk-offcanvas="overlay: true">
@@ -244,7 +237,6 @@
         </div>
     </div>
 </div>
-<script src="{% static 'vendors/jquery/jquery-3.7.1.min.js' %}"></script>
 <script src="{% static 'uikit/js/uikit.min.js' %}"></script>
 <script src="{% static 'uikit/js/uikit-icons.min.js' %}"></script>
 <script>
