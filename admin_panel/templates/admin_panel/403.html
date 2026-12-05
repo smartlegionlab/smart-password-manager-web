@@ -1,12 +1,10 @@
 {% extends 'base.html' %}
-
 {% block title %}403{% endblock %}
-
-{% block main %}
-    <div class="container">
-        <div class="jumbotron text-center">
-            <h1 class="display-6">403 Forbidden</h1>
-            <p class="lead">You do not have permission to access this page.</p>
-        </div>
+{% block content %}
+<section class="uk-section uk-section-large app-auth">
+    <div class="uk-container uk-text-center">
+        <h1 class="uk-h1">403 Forbidden</h1>
+        <p class="uk-text-muted">You do not have permission to access this page.</p>
     </div>
+</section>
 {% endblock %}

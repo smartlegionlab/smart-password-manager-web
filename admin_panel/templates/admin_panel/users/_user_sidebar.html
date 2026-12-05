@@ -1,34 +1,26 @@
-<div id="blockAvatar" class="text-center">
-
-        <figure class="figure">
-            <img src="{{ user.get_avatar }}" class="figure-img img-thumbnail img-fluid rounded"
-                 alt="Profile Picture" style="background: black !important; box-shadow: 0 0 5px #1b9dec;">
-        </figure>
-
-        <hr>
-
-        <div class="btn-group-vertical w-100 figure-img img-thumbnail rounded" role="group" style="background: black !important; box-shadow: 0 0 5px #1b9dec;">
-            <a data-bs-toggle="tooltip" data-bs-placement="bottom" title="Admin panel"
-               href="{% url 'admin_panel:admin_user_list' %}" class="btn btn-outline-warning mb-1">
-                <i class="bi bi-arrow-left"></i> Admin Panel
-            </a>
-            <a data-bs-toggle="tooltip" data-bs-placement="bottom" title="Admin panel"
-               href="{% url 'admin_panel:admin_user_detail' user.id %}" class="btn btn-outline-primary  mb-1 {% if active_page == "detail" %}active{% endif %}">
-                {{ user.full_name }}
-            </a>
-            <a data-bs-toggle="tooltip" data-bs-placement="bottom" title="Settings"
-               href='{% url "admin_panel:admin_user_update" user.id %}'
-               class="btn btn-outline-primary  mb-1 {% if active_page == "settings" %}active{% endif %}">
-                <i class="bi bi-gear"></i> Settings
-            </a>
-            <a data-bs-toggle="tooltip" data-bs-placement="bottom" title="Auth history"
-               href='{% url "admin_panel:admin_user_auth_logs" user.id %}' class="btn btn-outline-primary mb-1 {% if active_page == "logs" %}active{% endif %}">
-                <i class="bi bi-clock-history mb-1"></i> Auth history
-            </a>
-            <a data-bs-toggle="tooltip" data-bs-placement="bottom" title="Delete profile"
-               href='{% url "admin_panel:admin_user_delete" user.id %}' class="btn btn-outline-danger mb-1"
-               onclick="return confirm('Are you sure?')">
-                <i class="bi bi-trash-fill"></i> Delete profile
-            </a>
+<aside class="uk-visible@m uk-width-1-5@xl uk-width-1-4@l uk-width-1-3@m app-sidebar">
+    <nav aria-label="Profile navigation">
+        <div class="uk-text-center">
+            <img src="{{ user.get_avatar }}" class="uk-border-rounded" width="80" height="80" alt="Profile Picture">
+            <p class="uk-margin-small-top uk-margin-remove-bottom">
+                <a class="uk-link-text" href="{% url 'admin_panel:admin_user_detail' user.id %}">{{ user.full_name }}</a>
+            </p>
         </div>
-</div>
+        <ul class="uk-nav uk-nav-default app-side-nav uk-margin-top">
+            <li class="{% if active_page == 'detail' %}uk-active{% endif %}">
+                <a href="{% url 'admin_panel:admin_user_detail' user.id %}"><span uk-icon="icon: user"></span><span>{{ user.full_name }}</span></a>
+            </li>
+            <li class="{% if active_page == 'settings' %}uk-active{% endif %}">
+                <a href="{% url 'admin_panel:admin_user_update' user.id %}"><span uk-icon="icon: settings"></span><span>Settings</span></a>
+            </li>
+            <li class="{% if active_page == 'logs' %}uk-active{% endif %}">
+                <a href="{% url 'admin_panel:admin_user_auth_logs' user.id %}"><span uk-icon="icon: clock"></span><span>Auth history</span></a>
+            </li>
+            <li>
+                <a class="uk-text-danger" href="{% url 'admin_panel:admin_user_delete' user.id %}" onclick="return confirm('Are you sure?')"><span uk-icon="icon: trash"></span><span>Delete profile</span></a>
+            </li>
+            <li class="uk-nav-divider"></li>
+            <li><a href="{% url 'admin_panel:admin_user_list' %}"><span uk-icon="icon: arrow-left"></span><span>Admin Panel</span></a></li>
+        </ul>
+    </nav>
+</aside>
