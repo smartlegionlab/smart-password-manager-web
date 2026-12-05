@@ -17,7 +17,7 @@ class SingletonModel(models.Model):
 
 class SiteConfig(SingletonModel):
     name = models.CharField(max_length=100, default='Smart Password Manager')
-    description = models.TextField(default='Smart Password Manager')
+    description = models.TextField(default='Decentralized password manager. Passwords are regenerated on demand from your secret phrase, which never leaves your browser.')
     email = models.EmailField(default='')
 
     @property

@@ -1,4 +1,4 @@
-# Smart Password Manager Web <sup>v4.0.0</sup>
+# Smart Password Manager Web
 
 ---
 
