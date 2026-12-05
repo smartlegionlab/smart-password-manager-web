@@ -15,6 +15,23 @@
         <p class="uk-text-center uk-text-danger">Last activity date: <span class="uk-text-muted">{{ request.user.last_activity|timesince }}</span> ago</p>
     {% endif %}
 
+    <div class="uk-flex uk-flex-center uk-flex-wrap uk-child-width-auto uk-grid-small uk-margin-top" uk-grid>
+        <div><a class="uk-button uk-button-default" href="{% url 'users:user_update' %}"><span class="uk-margin-small-right" uk-icon="icon: user"></span> Settings</a></div>
+        <div><a class="uk-button uk-button-default" href="{% url 'users:password_change' %}"><span class="uk-margin-small-right" uk-icon="icon: key"></span> Change password</a></div>
+        <div>
+            {% if request.user.is_2fa_enabled %}
+                <a class="uk-button uk-button-default" href="{% url 'users:two_factor_manage' %}"><span class="uk-margin-small-right" uk-icon="icon: lock"></span> Two Factor Manage</a>
+            {% else %}
+                <a class="uk-button uk-button-primary" href="{% url 'users:two_factor_setup' %}"><span class="uk-margin-small-right" uk-icon="icon: lock"></span> Enable 2FA</a>
+            {% endif %}
+        </div>
+        <div><a class="uk-button uk-button-default" href="{% url 'smart_passwords:smart_password_list' %}"><span class="uk-margin-small-right" uk-icon="icon: lock"></span> Smart Passwords</a></div>
+        {% if request.user.is_superuser %}
+            <div><a class="uk-button uk-button-default" href="{% url 'admin_panel:admin_panel' %}"><span class="uk-margin-small-right" uk-icon="icon: settings"></span> Admin Panel</a></div>
+            <div><a class="uk-button uk-button-default" target="_blank" rel="noopener noreferrer" href="{% url 'admin:index' %}"><span class="uk-margin-small-right" uk-icon="icon: desktop"></span> Admin (Django)</a></div>
+        {% endif %}
+    </div>
+
     <div class="uk-card uk-card-default uk-margin-top">
         <div class="uk-card-body">
             <div class="app-info-row"><span class="app-info-label"><span uk-icon="icon: user"></span> Name:</span><span class="app-info-value">{{ request.user.first_name }}</span></div>
