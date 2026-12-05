@@ -723,7 +723,8 @@ a:hover, .uk-link:hover { color: var(--primary-hover); }
 .app-legal h4 { margin: 16px 0 6px; }
 .app-legal p { line-height: 1.6; }
 /* 38. Admin panel */
-.app-nav-header {
+.app-nav-header,
+.uk-nav-header.app-nav-header {
     margin: 10px 0 4px;
     padding: 0 12px;
     color: var(--text);
@@ -755,7 +756,7 @@ a:hover, .uk-link:hover { color: var(--primary-hover); }
     max-width: calc(100vw - 32px);
 }
 .uk-notification-message {
-    background: rgba(22, 27, 34, 0.92);
+    background: rgba(22, 27, 34, 0.82);
     color: var(--text);
     border: 1px solid var(--border-soft);
     border-radius: 10px;
@@ -764,22 +765,22 @@ a:hover, .uk-link:hover { color: var(--primary-hover); }
     animation: appNotifyIn 0.3s ease;
 }
 .uk-notification-message-success {
-    background: rgba(22, 27, 34, 0.92);
-    color: var(--success);
-    border-color: rgba(63, 185, 80, 0.4);
+    background: rgba(22, 27, 34, 0.82);
+    color: var(--primary);
+    border-color: rgba(13, 110, 253, 0.4);
 }
 .uk-notification-message-warning {
-    background: rgba(22, 27, 34, 0.92);
+    background: rgba(22, 27, 34, 0.82);
     color: var(--warning);
     border-color: rgba(210, 153, 34, 0.4);
 }
 .uk-notification-message-danger {
-    background: rgba(22, 27, 34, 0.92);
+    background: rgba(22, 27, 34, 0.82);
     color: var(--danger);
     border-color: rgba(248, 81, 73, 0.4);
 }
 .uk-notification-message-primary {
-    background: rgba(22, 27, 34, 0.92);
+    background: rgba(22, 27, 34, 0.82);
     color: var(--primary);
     border-color: rgba(13, 110, 253, 0.4);
 }
